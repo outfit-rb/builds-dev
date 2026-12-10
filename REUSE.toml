@@ -1,0 +1,9 @@
+version = 1
+
+# Outfit's own documentation, which never reaches a ruby: CC-BY-SA-4.0.
+# The rubies this repository's releases hold are built by
+# outfit-rb/builds, which declares theirs.
+[[annotations]]
+path = ["**/*.md", "**/*.svg"]
+SPDX-FileCopyrightText = "2026 setdef"
+SPDX-License-Identifier = "CC-BY-SA-4.0"
