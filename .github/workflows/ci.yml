@@ -1,0 +1,58 @@
+# The pipeline, on every push to trunk: a build of every ruby from the
+# day's snapshot of Ruby's master that inputs/ruby-master.yml records,
+# with outfit-rb/builds' code at the commit both calls below pin, and
+# setdef/Cutter's release of the run's commit when every job passed and
+# CHANGELOG.md lists something new. snapshot.yml records each day's
+# snapshot in a commit and starts this workflow on it, since Ruby serves
+# a snapshot only until it makes the next.
+#
+# outfit-rb/builds' rubies.yml checks out outfit-rb/builds at the ref it
+# is given, which is the commit its uses line pins: move the two
+# together. Every action and workflow is pinned by SHA.
+
+name: CI
+
+on:
+  push:
+    branches: [trunk, "release/**"]
+    tags: ["v*"]
+  # snapshot.yml starts this on the commit that records the day's
+  # snapshot, and Cutter on its record commit, since a push made with a
+  # run's token starts no workflow.
+  workflow_dispatch:
+
+# A run in progress is never canceled, since Cutter releases only from a
+# run that finished; a newer push replaces a run still waiting.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions: {}
+
+jobs:
+  version:
+    uses: setdef/Cutter/.github/workflows/version.yml@2d8c0b21393b2ef0c90fd01941f195eb7bf44e68 # v0.10.5
+    permissions:
+      contents: read
+
+  rubies:
+    uses: outfit-rb/builds/.github/workflows/rubies.yml@293a3b015f5311aa7a4316e5053fa3b18393bfb2
+    permissions:
+      contents: read
+    with:
+      ref: 293a3b015f5311aa7a4316e5053fa3b18393bfb2
+      snapshot: inputs/ruby-master.yml
+
+  # Cutter's release workflow, which needs every other job: it releases
+  # nothing unless each passed. !cancelled() starts it after a job
+  # failed, so that Cutter says why it holds the release.
+  release:
+    needs: [version, rubies]
+    if: ${{ !cancelled() }}
+    uses: setdef/Cutter/.github/workflows/release.yml@2d8c0b21393b2ef0c90fd01941f195eb7bf44e68 # v0.10.5
+    permissions:
+      contents: write
+      actions: write
+      issues: write
+    with:
+      artifact: release
