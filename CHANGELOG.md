@@ -15,4 +15,4 @@ platform taken out, or a change to the names or layout, is a breaking one.
 ### Changed
 
 - Ruby's master of 2026-12-10, 4.1.0-dev at [1e2f738477](https://github.com/ruby/ruby/tree/1e2f738477).
-- outfit-rb/build-tools 0.3.0, from c99059d.
+- outfit-rb/build-tools 0.3.2, from c99059d.
