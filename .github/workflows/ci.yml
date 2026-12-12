@@ -9,8 +9,8 @@
 # a snapshot only until it makes the next.
 #
 # outfit-rb/build-tools' rubies.yml checks out outfit-rb/build-tools at
-# the ref it is given, which is the commit its uses line pins: move the
-# two together. Every action and workflow is pinned by SHA.
+# the ref it is given, which is the commit its uses line pins, and
+# pins.yml moves the two together. Every action and workflow is pinned by SHA.
 
 name: CI
 

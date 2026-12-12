@@ -1,0 +1,47 @@
+# Each day, moves the pins this repository's rubies are built from to
+# each newer release, with nobody in the loop unless that fails, with
+# outfit-rb/build-tools' pins.yml at the commit ci.yml pins too: the pin
+# of outfit-rb/build-tools first, in every workflow that calls one of
+# its workflows, and then the pins in inputs/, each in a commit to trunk
+# with its entry in CHANGELOG.md, and starts CI on them.
+#
+# The move of the pin of outfit-rb/build-tools changes workflows, which
+# GitHub lets no run's own token push, so it takes the secret
+# PIN_WATCH_TOKEN: a token with the contents and workflows permissions
+# on this repository. Without it, the other pins move, and the run fails
+# to say that one stays. Every workflow is pinned by SHA.
+
+name: Pins
+
+on:
+  schedule:
+    # Each day, hours apart from any other schedule that pushes to trunk.
+    - cron: "47 7 * * *"
+  workflow_dispatch:
+    inputs:
+      push:
+        description: Push the moves to trunk and start CI on them (false moves and checks them only)
+        type: boolean
+        default: true
+
+concurrency:
+  group: pins
+  cancel-in-progress: false
+
+permissions: {}
+
+jobs:
+  watch:
+    uses: outfit-rb/build-tools/.github/workflows/pins.yml@4eb44b0bd013aa92858328e5f958034a9b80012c # v0.1.1
+    permissions:
+      contents: write
+      issues: write
+      actions: write
+    with:
+      ref: 4eb44b0bd013aa92858328e5f958034a9b80012c # v0.1.1
+      # Ruby's pin stays: snapshot.yml records the snapshot of Ruby's
+      # master each ruby is built from.
+      snapshot: inputs/ruby-master.yml
+      push: ${{ github.event_name != 'workflow_dispatch' || inputs.push }}
+    secrets:
+      token: ${{ secrets.PIN_WATCH_TOKEN }}
