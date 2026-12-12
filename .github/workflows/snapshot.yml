@@ -1,8 +1,9 @@
 # Each day, once Ruby has made the day's snapshot of its master
 # (ruby/actions' upload-tarball.yml, daily at 18:30 UTC), records it in
 # inputs/ruby-master.yml, with its entry in CHANGELOG.md, in a commit to
-# trunk, and starts CI on that commit, with outfit-rb/builds' snapshot.yml
-# at the commit ci.yml pins too. Every workflow is pinned by SHA.
+# trunk, and starts CI on that commit, with outfit-rb/build-tools'
+# snapshot.yml at the commit ci.yml pins too. Every workflow is pinned by
+# SHA.
 
 name: Snapshot
 
@@ -19,9 +20,9 @@ permissions: {}
 
 jobs:
   record:
-    uses: outfit-rb/builds/.github/workflows/snapshot.yml@293a3b015f5311aa7a4316e5053fa3b18393bfb2
+    uses: outfit-rb/build-tools/.github/workflows/snapshot.yml@c1e9483b7ddf2f22068735e8929d63ffd14e5d80
     permissions:
       contents: write
       actions: write
     with:
-      ref: 293a3b015f5311aa7a4316e5053fa3b18393bfb2
+      ref: c1e9483b7ddf2f22068735e8929d63ffd14e5d80

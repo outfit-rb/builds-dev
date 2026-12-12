@@ -1,14 +1,14 @@
 # The pipeline, on every push to trunk: a build of every ruby from the
 # day's snapshot of Ruby's master that inputs/ruby-master.yml records,
-# with outfit-rb/builds' code at the commit both calls below pin, and
-# setdef/Cutter's release of the run's commit when every job passed and
-# CHANGELOG.md lists something new. snapshot.yml records each day's
+# with outfit-rb/build-tools' code at the commit both calls below pin,
+# and setdef/Cutter's release of the run's commit when every job passed
+# and CHANGELOG.md lists something new. snapshot.yml records each day's
 # snapshot in a commit and starts this workflow on it, since Ruby serves
 # a snapshot only until it makes the next.
 #
-# outfit-rb/builds' rubies.yml checks out outfit-rb/builds at the ref it
-# is given, which is the commit its uses line pins: move the two
-# together. Every action and workflow is pinned by SHA.
+# outfit-rb/build-tools' rubies.yml checks out outfit-rb/build-tools at
+# the ref it is given, which is the commit its uses line pins: move the
+# two together. Every action and workflow is pinned by SHA.
 
 name: CI
 
@@ -36,11 +36,11 @@ jobs:
       contents: read
 
   rubies:
-    uses: outfit-rb/builds/.github/workflows/rubies.yml@293a3b015f5311aa7a4316e5053fa3b18393bfb2
+    uses: outfit-rb/build-tools/.github/workflows/rubies.yml@c1e9483b7ddf2f22068735e8929d63ffd14e5d80
     permissions:
       contents: read
     with:
-      ref: 293a3b015f5311aa7a4316e5053fa3b18393bfb2
+      ref: c1e9483b7ddf2f22068735e8929d63ffd14e5d80
       snapshot: inputs/ruby-master.yml
 
   # Cutter's release workflow, which needs every other job: it releases
