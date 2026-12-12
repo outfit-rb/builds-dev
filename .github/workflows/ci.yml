@@ -48,11 +48,11 @@ jobs:
       contents: read
 
   rubies:
-    uses: outfit-rb/build-tools/.github/workflows/rubies.yml@a38120139b13a28911fc12137cf72ae96a941dbb # v0.8.7
+    uses: outfit-rb/build-tools/.github/workflows/rubies.yml@8ad62e24965dc75f0faa4a8a3b2f9a551ffd5989 # v0.8.9
     permissions:
       contents: read
     with:
-      ref: a38120139b13a28911fc12137cf72ae96a941dbb # v0.8.7
+      ref: 8ad62e24965dc75f0faa4a8a3b2f9a551ffd5989 # v0.8.9
       snapshot: inputs/ruby-master.yml
       pins: inputs
       patches: patches
@@ -83,10 +83,10 @@ jobs:
   issues:
     needs: [rubies, release]
     if: ${{ !cancelled() && (github.ref == 'refs/heads/trunk' || startsWith(github.ref, 'refs/heads/release/') || startsWith(github.ref, 'refs/tags/v')) }}
-    uses: outfit-rb/build-tools/.github/workflows/ruby-issues.yml@a38120139b13a28911fc12137cf72ae96a941dbb # v0.8.7
+    uses: outfit-rb/build-tools/.github/workflows/ruby-issues.yml@8ad62e24965dc75f0faa4a8a3b2f9a551ffd5989 # v0.8.9
     permissions:
       contents: read
       issues: write
     with:
-      ref: a38120139b13a28911fc12137cf72ae96a941dbb # v0.8.7
+      ref: 8ad62e24965dc75f0faa4a8a3b2f9a551ffd5989 # v0.8.9
       released: ${{ needs.release.outputs.published == 'true' && needs.release.outputs.tag || '' }}
