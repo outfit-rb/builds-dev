@@ -42,11 +42,11 @@ jobs:
       contents: read
 
   rubies:
-    uses: outfit-rb/build-tools/.github/workflows/rubies.yml@651092e639da827019224eaadde5e0c590cbf944 # v0.7.0
+    uses: outfit-rb/build-tools/.github/workflows/rubies.yml@81d259afe6a0ee8d449ee496ca4cea40d2ff2be0 # v0.7.1
     permissions:
       contents: read
     with:
-      ref: 651092e639da827019224eaadde5e0c590cbf944 # v0.7.0
+      ref: 81d259afe6a0ee8d449ee496ca4cea40d2ff2be0 # v0.7.1
       snapshot: inputs/ruby-master.yml
       pins: inputs
       patches: patches
@@ -74,10 +74,10 @@ jobs:
   issues:
     needs: [rubies, release]
     if: ${{ !cancelled() }}
-    uses: outfit-rb/build-tools/.github/workflows/ruby-issues.yml@651092e639da827019224eaadde5e0c590cbf944 # v0.7.0
+    uses: outfit-rb/build-tools/.github/workflows/ruby-issues.yml@81d259afe6a0ee8d449ee496ca4cea40d2ff2be0 # v0.7.1
     permissions:
       contents: read
       issues: write
     with:
-      ref: 651092e639da827019224eaadde5e0c590cbf944 # v0.7.0
+      ref: 81d259afe6a0ee8d449ee496ca4cea40d2ff2be0 # v0.7.1
       released: ${{ needs.release.outputs.published == 'true' && needs.release.outputs.tag || '' }}

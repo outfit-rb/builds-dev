@@ -28,5 +28,10 @@ or a change to the names or layout, is a breaking one.
 - Each ruby holds the Common CA Database's root certificates that Mozilla trusts for TLS, from webpki-root-certs 1.0.12, under CDLA-Permissive-2.0, in place of Mozilla's CA certificates as curl publishes them, under MPL-2.0. The bundle is where it was, `libexec/cert.pem`, or `lib/ruby/ABI/etc/ssl/cert.pem` on Windows, and holds 112 certificates. Of the 113 in curl's extract of 2026-12-03, it leaves out DigiCert Trusted Root G4, which the Common CA Database's report of Mozilla's root store doesn't list as trusted for TLS.
 - The default rubies of `x86_64_linux` and `arm64_linux` hold no libxcrypt. Their `String#crypt` computes the traditional DES hash and no other: a salt of another format, such as SHA-512's `$6$...`, gives a DES hash and raises no error. Their opt-in rubies hold libxcrypt, for its other formats, and only they have an `lgpl-sources.tar.gz`, with its source.
 - No ruby holds the Silk icons of rdoc's Darkfish template, which nothing in rdoc uses.
-- outfit-rb/build-tools 0.7.0, from c99059d.
+- outfit-rb/build-tools 0.7.1, from c99059d.
 - outfit-rb/patches 280ec02, from 57ea2bb.
+
+### Fixed
+
+- Each ruby's `notices/NOTICES.txt` holds, as `ruby/LEGAL`, the `LEGAL` of the snapshot of Ruby's master the ruby is built from. It held a copy from another Ruby, which had no entry for `win32/vcpkg-ports/mimalloc` and listed `ext/json/ext/vendor/ryu.h` where the snapshot's `LEGAL` lists `ext/json/vendor/fast_float_parser.h`.
+
