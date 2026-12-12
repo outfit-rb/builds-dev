@@ -17,7 +17,7 @@ builds, or a change to the names or layout, is a breaking one.
 
 ### Changed
 
-- outfit-rb/build-tools 0.14.2, from 0.11.1. Each ruby's `NOTICES.txt` carries the text of every license and exception its SBOM names. Its SBOM gives each file the license of the code the file is made of, where it gave `NOASSERTION`, and each `LicenseRef-` license's full text. The notices and SBOM also list the code of others that Ruby's `LEGAL` lists, each with its license; the three IBM mapping tables of Ruby's Big5 transcoder; and the C library's start files that the linker puts into the ruby's programs and libraries: glibc's in the glibc rubies, musl's in the musl rubies, and bionic's in the Android ruby.
+- outfit-rb/build-tools 0.15.1, from 0.11.1. Each ruby's `NOTICES.txt` carries the text of every license and exception its SBOM names. Its SBOM gives each file the license of the code the file is made of, where it gave `NOASSERTION`, and each `LicenseRef-` license's full text. The notices and SBOM also list the code of others that Ruby's `LEGAL` lists, each with its license; the three IBM mapping tables of Ruby's Big5 transcoder; and the C library's start files that the linker puts into the ruby's programs and libraries: glibc's in the glibc rubies, musl's in the musl rubies, and bionic's in the Android ruby.
 - outfit-rb/patches cfccc85, from 6906e34.
 - manylinux 2026.12.11-1, from 2026.12.08-1.
 - MSYS2's packages 2026-12-12, from 2026-12-08.
