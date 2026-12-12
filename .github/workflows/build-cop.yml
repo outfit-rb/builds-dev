@@ -1,0 +1,65 @@
+# The build cop: setdef/Cutter's reusable workflow, at the commit ci.yml
+# pins Cutter at (Cutter's docs/reference/build-cop.md). When a run of CI
+# on trunk or a release branch fails, it runs the failed jobs again, and
+# when they fail again, finds the commit that broke the branch, on
+# bisect/ branches for a run that built several, and reverts it; a
+# branch it can't put right gets an issue. The next run of pins.yml
+# holds a reverted move of a pin back, with an issue, until a newer
+# version comes out (outfit-rb/build-tools' tasks/pin_hold.rb).
+#
+# A move of the pin of outfit-rb/build-tools changes workflows, and
+# GitHub lets no run's own token revert such a commit, or make a bisect/
+# branch whose workflows differ from trunk's, so the build cop takes the
+# GitHub App that pins.yml pushes with, whose key only a job that
+# declares the environment release can read. Cutter mints the App's
+# token only for such a step.
+#
+# A ruby that can't build or pass ruby/spec fails no job of CI here
+# (rubies.yml's report-failures), so a run is red only when no ruby built
+# or another job failed. Ruby serves only the newest day's snapshot, so
+# a bisect/ branch at a commit before the batch's newest record of one
+# can build no ruby, and its parent none either: the build cop then
+# reverts nothing and leaves the batch to a person.
+#
+# Cutter reverts with git revert, which stops on a conflict when a later
+# commit changed the line beside the one a move wrote in CHANGELOG.md, as
+# a later move does: the build cop leaves such a commit to a person, with
+# an issue.
+#
+# It runs when a run of CI on trunk or a release branch ends, and every
+# half hour. GitHub sends no workflow_run when a run that a run's token
+# started with workflow_dispatch ends, such as the run after a revert or
+# on a bisect/ branch, so its watch job waits for such a run to end and
+# then starts this workflow again.
+
+name: Build cop
+
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+    branches: [trunk, "release/**"]
+  schedule:
+    - cron: "11,41 * * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  build-cop:
+    name: Build cop
+    uses: setdef/Cutter/.github/workflows/build-cop.yml@2d8c0b21393b2ef0c90fd01941f195eb7bf44e68 # v0.10.5
+    # Pushing reverts and bisect/ branches, running failed jobs again,
+    # starting CI and this workflow, and filing an issue for a person
+    # (Cutter's "Permissions").
+    permissions:
+      contents: write
+      actions: write
+      issues: write
+    with:
+      revert: true
+      watch: true
+      app-id: ${{ vars.RELEASE_APP_ID }}
+      app-environment: release
+    secrets:
+      app-private-key: ${{ secrets.RELEASE_APP_PRIVATE_KEY }}
