@@ -1,0 +1,36 @@
+# Each day, keeps one issue open for each known vulnerability in code
+# that a ruby in this repository's releases holds, with nobody in the
+# loop unless that fails, with outfit-rb/build-tools' vulnerabilities.yml
+# at the commit ci.yml pins too: for each platform's ruby, the newest
+# release that holds it, asked about at the pins of the commit its tag
+# points at. Each issue is titled "Known vulnerability in NAME: RECORD",
+# and closes once no such ruby holds an affected version. It pushes
+# nothing; pins.yml moves the pins, and a release takes the fix to the
+# rubies.
+# Every workflow is pinned by 8ad62e24965dc75f0faa4a8a3b2f9a551ffd5989.
+
+name: Vulnerabilities
+
+on:
+  schedule:
+    # Each day, after pins.yml's moves of the day.
+    - cron: "53 8 * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: vulnerabilities
+  cancel-in-progress: false
+
+permissions: {}
+
+jobs:
+  watch:
+    uses: outfit-rb/build-tools/.github/workflows/vulnerabilities.yml@8ad62e24965dc75f0faa4a8a3b2f9a551ffd5989 # v0.8.9
+    permissions:
+      contents: read
+      issues: write
+    with:
+      ref: 8ad62e24965dc75f0faa4a8a3b2f9a551ffd5989 # v0.8.9
+      # Each ruby's Ruby is the snapshot of Ruby's master that the record
+      # at its release's commit holds.
+      snapshot: inputs/ruby-master.yml
