@@ -113,11 +113,11 @@ jobs:
 
   rubies:
     needs: source
-    uses: outfit-rb/build-tools/.github/workflows/rubies.yml@ae6d8b1ace263db4d9f79d05d988fbee1cb43ca7 # v0.5.0
+    uses: outfit-rb/build-tools/.github/workflows/rubies.yml@8cebd1344426384e7251fa09e1e79fe04fc45d5c # v0.5.1
     permissions:
       contents: read
     with:
-      ref: ae6d8b1ace263db4d9f79d05d988fbee1cb43ca7 # v0.5.0
+      ref: 8cebd1344426384e7251fa09e1e79fe04fc45d5c # v0.5.1
       snapshot: ${{ needs.source.outputs.artifact == '' && 'inputs/ruby-master.yml' || '' }}
       source: ${{ needs.source.outputs.artifact }}
       source-sha256: ${{ needs.source.outputs.sha256 }}
@@ -147,10 +147,10 @@ jobs:
   issues:
     needs: [rubies, release]
     if: ${{ !cancelled() }}
-    uses: outfit-rb/build-tools/.github/workflows/ruby-issues.yml@ae6d8b1ace263db4d9f79d05d988fbee1cb43ca7 # v0.5.0
+    uses: outfit-rb/build-tools/.github/workflows/ruby-issues.yml@8cebd1344426384e7251fa09e1e79fe04fc45d5c # v0.5.1
     permissions:
       contents: read
       issues: write
     with:
-      ref: ae6d8b1ace263db4d9f79d05d988fbee1cb43ca7 # v0.5.0
+      ref: 8cebd1344426384e7251fa09e1e79fe04fc45d5c # v0.5.1
       released: ${{ needs.release.outputs.published == 'true' && needs.release.outputs.tag || '' }}
