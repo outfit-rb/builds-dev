@@ -38,6 +38,15 @@ precedence = "override"
 SPDX-FileCopyrightText = "The Linux Foundation"
 SPDX-License-Identifier = "CDLA-Permissive-2.0"
 
+# ICU's data repository's LICENSE, at the commit given as the download
+# of the big5-tables entry of inputs/licenses.yml, since no pin holds
+# those tables.
+[[annotations]]
+path = "inputs/notices/icu-data/**"
+precedence = "override"
+SPDX-FileCopyrightText = ["2016-2024 Unicode, Inc.", "1995-2016 International Business Machines Corporation and others"]
+SPDX-License-Identifier = "Unicode-3.0 AND ICU"
+
 [[annotations]]
 path = "inputs/notices/jdx-ruby/**"
 precedence = "override"
@@ -127,3 +136,75 @@ path = "inputs/notices/mingw-w64/COPYING.winpthreads"
 precedence = "override"
 SPDX-FileCopyrightText = ["2011 mingw-w64 project", "2010 Lockless Inc."]
 SPDX-License-Identifier = "MIT AND BSD-3-Clause"
+
+# The texts of the licenses that no folder of notices holds, from SPDX's
+# license list 3.29.0 (text/ of spdx/license-list-data), and of the
+# LicenseRefs, which the rubies' NOTICES.txt carries (inputs/licenses.yml,
+# texts). The Artistic License's text names no holder and ships as Perl's
+# file Artistic, whose README gives Perl's; SIL's OFL FAQ gives the OFL
+# text's.
+[[annotations]]
+path = ["inputs/notices/licenses/GPL-3.0-or-later.txt", "inputs/notices/licenses/GCC-exception-3.1.txt"]
+precedence = "override"
+SPDX-FileCopyrightText = "2007, 2009 Free Software Foundation, Inc."
+SPDX-License-Identifier = "GPL-3.0-or-later WITH GCC-exception-3.1"
+
+[[annotations]]
+path = "inputs/notices/licenses/GPL-1.0-or-later.txt"
+precedence = "override"
+SPDX-FileCopyrightText = "1989 Free Software Foundation, Inc."
+SPDX-License-Identifier = "GPL-1.0-or-later"
+
+[[annotations]]
+path = "inputs/notices/licenses/Artistic-1.0-Perl.txt"
+precedence = "override"
+SPDX-FileCopyrightText = "1993-2026 Larry Wall and others"
+SPDX-License-Identifier = "Artistic-1.0-Perl"
+
+[[annotations]]
+path = "inputs/notices/licenses/OFL-1.1.txt"
+precedence = "override"
+SPDX-FileCopyrightText = "2005-2026 SIL Global"
+SPDX-License-Identifier = "OFL-1.1"
+
+[[annotations]]
+path = "inputs/notices/licenses/PSF-2.0.txt"
+precedence = "override"
+SPDX-FileCopyrightText = "Python Software Foundation"
+SPDX-License-Identifier = "PSF-2.0"
+
+[[annotations]]
+path = "inputs/notices/licenses/LicenseRef-public-domain.txt"
+precedence = "override"
+SPDX-FileCopyrightText = "Yukihiro Matsumoto <matz@netlab.jp>"
+SPDX-License-Identifier = "Ruby OR BSD-2-Clause"
+
+[[annotations]]
+path = "inputs/notices/licenses/LicenseRef-X0213-tables.txt"
+precedence = "override"
+SPDX-FileCopyrightText = ["2001 earthian@tama.or.jp", "2001 I'O", "2006 Project X0213"]
+SPDX-License-Identifier = "LicenseRef-X0213-tables"
+
+[[annotations]]
+path = "inputs/notices/licenses/LicenseRef-Unicode-mapping-files.txt"
+precedence = "override"
+SPDX-FileCopyrightText = "1991-1999 Unicode, Inc."
+SPDX-License-Identifier = "LicenseRef-Unicode-mapping-files"
+
+[[annotations]]
+path = "inputs/notices/licenses/GCC-exception-2.0-note.txt"
+precedence = "override"
+SPDX-FileCopyrightText = "Free Software Foundation, Inc."
+SPDX-License-Identifier = "LGPL-2.1-or-later WITH GCC-exception-2.0-note"
+
+[[annotations]]
+path = "inputs/notices/musl/**"
+precedence = "override"
+SPDX-FileCopyrightText = "2005-2020 Rich Felker, et al."
+SPDX-License-Identifier = "MIT"
+
+[[annotations]]
+path = "inputs/notices/bionic/**"
+precedence = "override"
+SPDX-FileCopyrightText = "2008, 2012, 2013, 2015 The Android Open Source Project"
+SPDX-License-Identifier = "BSD-2-Clause"
