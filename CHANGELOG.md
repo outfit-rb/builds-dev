@@ -18,6 +18,7 @@ or a change to the names or layout, is a breaking one.
 ### Added
 
 - The `arm64_windows` ruby holds LLVM's C++ runtime, `libc++.dll` and `libunwind.dll`, in `bin/`, beside `ruby.exe`, under Apache-2.0 with LLVM's exception, with its license texts in `notices/`. A gem's C++ extension compiled with MSYS2's CLANGARM64 `clang++`, or precompiled for `aarch64-mingw-ucrt` against that runtime, loads on a computer without MSYS2.
+- The `x86_64_windows` and `arm64_windows` rubies hold `libz-1.dll` and `libffi-8.dll` in `bin/`, beside `ruby.exe` and Ruby's DLL, so a gem's extension compiled against MSYS2's zlib or libffi loads with nothing of MSYS2 on `PATH`, through `bin\ruby.exe`, or through a program that embeds Ruby's DLL from `bin\` or gives `bin\` to `SetDllDirectoryW`.
 - Each release holds an opt-in ruby for every platform beside its default ruby, its files named with `_optin` after the platform's word, such as `ruby-VERSION.macos_optin.tar.gz`. On every platform but glibc Linux, it holds the same files as the default ruby.
 - A program that embeds a ruby, on every platform, names the CA certificate file its OpenSSL trusts by default with `ruby_embed_ssl_cert_file`, which it sets before CRuby starts, with nothing in the environment of the Ruby it runs. OpenSSL takes that file whatever the environment holds; `SSL_CERT_FILE` names another only when the program honors it. [What a program that embeds a patched ruby sets](https://github.com/outfit-rb/.github/blob/trunk/docs/reference/patches.md#ruby_embed_ssl_cert_file) describes the variable.
 
@@ -28,7 +29,7 @@ or a change to the names or layout, is a breaking one.
 - Each ruby holds the Common CA Database's root certificates that Mozilla trusts for TLS, from webpki-root-certs 1.0.12, under CDLA-Permissive-2.0, in place of Mozilla's CA certificates as curl publishes them, under MPL-2.0. The bundle is where it was, `libexec/cert.pem`, or `lib/ruby/ABI/etc/ssl/cert.pem` on Windows, and holds 112 certificates. Of the 113 in curl's extract of 2026-12-03, it leaves out DigiCert Trusted Root G4, which the Common CA Database's report of Mozilla's root store doesn't list as trusted for TLS.
 - The default rubies of `x86_64_linux` and `arm64_linux` hold no libxcrypt. Their `String#crypt` computes the traditional DES hash and no other: a salt of another format, such as SHA-512's `$6$...`, gives a DES hash and raises no error. Their opt-in rubies hold libxcrypt, for its other formats, and only they have an `lgpl-sources.tar.gz`, with its source.
 - No ruby holds the Silk icons of rdoc's Darkfish template, which nothing in rdoc uses.
-- outfit-rb/build-tools 0.7.1, from c99059d.
+- outfit-rb/build-tools 0.8.0, from c99059d.
 - outfit-rb/patches 280ec02, from 57ea2bb.
 
 ### Fixed
