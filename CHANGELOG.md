@@ -18,6 +18,7 @@ or a change to the names or layout, is a breaking one.
 ### Changed
 
 - outfit-rb/build-tools 0.8.6, from 0.8.0. The notices of each ruby hold the address of outfit-rb/builds-dev and the commit that built it.
+- outfit-rb/build-tools 0.8.7, from 0.8.6. The notices and SBOM of each ruby name the releases of outfit-rb/builds-dev, and the notices of the iOS and Android rubies name it as where Outfit's packaging is.
 
 ## [0.1.0] - 2026-12-12
 
