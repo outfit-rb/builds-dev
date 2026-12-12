@@ -15,9 +15,13 @@ or a change to the names or layout, is a breaking one.
 
 ## [Unreleased]
 
+### Added
+
+- The `arm64_windows` ruby holds LLVM's C++ runtime, `libc++.dll` and `libunwind.dll`, in `bin/`, beside `ruby.exe`, under Apache-2.0 with LLVM's exception, with its license texts in `notices/`. A gem's C++ extension compiled with MSYS2's CLANGARM64 `clang++`, or precompiled for `aarch64-mingw-ucrt` against that runtime, loads on a computer without MSYS2.
+
 ### Changed
 
 - A release holds the ruby of each platform that built and passed ruby/spec, and leaves out the others; for each platform left out, an open issue in this repository says what failed, with a link to the run, until a release holds that platform's ruby again.
 - Ruby's master of 2026-12-10, 4.1.0-dev at [1e2f738477](https://github.com/ruby/ruby/tree/1e2f738477).
 - Each ruby holds the Common CA Database's root certificates that Mozilla trusts for TLS, from webpki-root-certs 1.0.12, under CDLA-Permissive-2.0, in place of Mozilla's CA certificates as curl publishes them, under MPL-2.0. The bundle is where it was, `libexec/cert.pem`, or `lib/ruby/ABI/etc/ssl/cert.pem` on Windows, and holds 112 certificates. Of the 113 in curl's extract of 2026-12-03, it leaves out DigiCert Trusted Root G4, which the Common CA Database's report of Mozilla's root store doesn't list as trusted for TLS.
-- outfit-rb/build-tools 0.4.0, from c99059d.
+- outfit-rb/build-tools 0.5.0, from c99059d.
