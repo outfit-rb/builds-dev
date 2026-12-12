@@ -19,6 +19,7 @@ or a change to the names or layout, is a breaking one.
 
 - The `arm64_windows` ruby holds LLVM's C++ runtime, `libc++.dll` and `libunwind.dll`, in `bin/`, beside `ruby.exe`, under Apache-2.0 with LLVM's exception, with its license texts in `notices/`. A gem's C++ extension compiled with MSYS2's CLANGARM64 `clang++`, or precompiled for `aarch64-mingw-ucrt` against that runtime, loads on a computer without MSYS2.
 - Each release holds an opt-in ruby for every platform beside its default ruby, its files named with `_optin` after the platform's word, such as `ruby-VERSION.macos_optin.tar.gz`. On every platform but glibc Linux, it holds the same files as the default ruby.
+- A program that embeds the `ios`, `android`, `x86_64_windows`, or `arm64_windows` ruby names the CA certificate file its OpenSSL trusts by default with `ruby_embed_ssl_cert_file`, which it sets before CRuby starts, with nothing in the environment of the Ruby it runs. OpenSSL takes that file whatever the environment holds; `SSL_CERT_FILE` names another only when the program honors it. [What a program that embeds a patched ruby sets](https://github.com/outfit-rb/.github/blob/trunk/docs/reference/patches.md#ruby_embed_ssl_cert_file) describes the variable.
 
 ### Changed
 
@@ -28,4 +29,4 @@ or a change to the names or layout, is a breaking one.
 - The default rubies of `x86_64_linux` and `arm64_linux` hold no libxcrypt. Their `String#crypt` computes the traditional DES hash and no other: a salt of another format, such as SHA-512's `$6$...`, gives a DES hash and raises no error. Their opt-in rubies hold libxcrypt, for its other formats, and only they have an `lgpl-sources.tar.gz`, with its source.
 - No ruby holds the Silk icons of rdoc's Darkfish template, which nothing in rdoc uses.
 - outfit-rb/build-tools 0.6.0, from c99059d.
-- outfit-rb/patches 6a0fd46, from 57ea2bb.
+- outfit-rb/patches 280ec02, from 57ea2bb.
