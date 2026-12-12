@@ -25,12 +25,12 @@ permissions: {}
 
 jobs:
   watch:
-    uses: outfit-rb/build-tools/.github/workflows/vulnerabilities.yml@f9f6008b680170c6455ca62faf6cd63a3d22bdc6
+    uses: outfit-rb/build-tools/.github/workflows/vulnerabilities.yml@8c7832033d1406407b30da06c3f4418612723f04 # v0.11.1
     permissions:
       contents: read
       issues: write
     with:
-      ref: f9f6008b680170c6455ca62faf6cd63a3d22bdc6
+      ref: 8c7832033d1406407b30da06c3f4418612723f04 # v0.11.1
       # Each ruby's Ruby is the commit of Ruby's master that the record at
       # its release's commit names.
       snapshot: inputs/ruby-master.yml

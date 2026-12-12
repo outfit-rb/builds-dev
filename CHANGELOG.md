@@ -15,6 +15,10 @@ builds, or a change to the names or layout, is a breaking one.
 
 ## [Unreleased]
 
+### Changed
+
+- **Breaking:** outfit-rb/build-tools 0.11.1, from f9f6008. The `arm64_linux` ruby needs glibc 2.39 or later, where it needed glibc 2.28: every program holds the start code of the glibc it was built against, and glibc's start code for ARM64 carries glibc's linking exception only from glibc 2.37, so this ruby is built against glibc 2.39. The `arm64_linux_optin` ruby still needs glibc 2.28, and holds glibc 2.28's start code, under LGPL-2.1-or-later, in its `bin/ruby`; it carries, in `notices/sources/glibc/`, the source of that glibc and the rest of `bin/ruby`'s object code, with how to link `bin/ruby` again, as its `lgpl-sources.tar.gz` does. The `x86_64_linux` and `x86_64_linux_optin` rubies still need glibc 2.28.
+
 ## [0.1.2] - 2026-12-12
 
 ### Changed
