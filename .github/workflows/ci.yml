@@ -76,10 +76,13 @@ jobs:
   # what failed and a link to the run, and the close of each such issue
   # once the release holds that platform's ruby. It needs the release
   # job, so Cutter doesn't count it among the jobs that must pass before
-  # a release, and it runs whether the release job published or not.
+  # a release, and it runs whether the release job published or not, in
+  # a run for a ref that Cutter releases from: the build cop's runs on
+  # bisect/ branches build older commits, whose failures are no
+  # release's.
   issues:
     needs: [rubies, release]
-    if: ${{ !cancelled() }}
+    if: ${{ !cancelled() && (github.ref == 'refs/heads/trunk' || startsWith(github.ref, 'refs/heads/release/') || startsWith(github.ref, 'refs/tags/v')) }}
     uses: outfit-rb/build-tools/.github/workflows/ruby-issues.yml@81d259afe6a0ee8d449ee496ca4cea40d2ff2be0 # v0.7.1
     permissions:
       contents: read
