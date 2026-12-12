@@ -21,6 +21,7 @@ or a change to the names or layout, is a breaking one.
 - outfit-rb/build-tools 0.8.7, from 0.8.6. The notices and SBOM of each ruby name the releases of outfit-rb/builds-dev, and the notices of the iOS and Android rubies name it as where Outfit's packaging is.
 - outfit-rb/build-tools 0.8.10, from 0.8.7.
 - outfit-rb/patches 6906e34, from 280ec02.
+- outfit-rb/build-tools 0.9.0, from 0.8.10. Each ruby's OpenSSL takes Outfit's changes to its source, and each ruby's `openssl.rb` the lines that tell OpenSSL where its CA certificates are, from outfit-rb/patches, and trusts the same CA certificates as it did.
 
 ## [0.1.0] - 2026-12-12
 
