@@ -38,11 +38,11 @@ jobs:
       contents: read
 
   rubies:
-    uses: outfit-rb/build-tools/.github/workflows/rubies.yml@4eb44b0bd013aa92858328e5f958034a9b80012c # v0.1.1
+    uses: outfit-rb/build-tools/.github/workflows/rubies.yml@2617c6563c56bc32125e4d6dc9fb881b6c6fe973 # v0.2.0
     permissions:
       contents: read
     with:
-      ref: 4eb44b0bd013aa92858328e5f958034a9b80012c # v0.1.1
+      ref: 2617c6563c56bc32125e4d6dc9fb881b6c6fe973 # v0.2.0
       snapshot: inputs/ruby-master.yml
       pins: inputs
       patches: patches

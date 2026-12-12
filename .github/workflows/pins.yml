@@ -6,10 +6,11 @@
 # with its entry in CHANGELOG.md, and starts CI on them.
 #
 # The move of the pin of outfit-rb/build-tools changes workflows, which
-# GitHub lets no run's own token push, so it takes the secret
-# PIN_WATCH_TOKEN: a token with the contents and workflows permissions
-# on this repository. Without it, the other pins move, and the run fails
-# to say that one stays. Every workflow is pinned by SHA.
+# GitHub lets no run's own token push, so pins.yml pushes every move with
+# a token of the GitHub App whose ID the variable RELEASE_APP_ID holds.
+# The secret RELEASE_APP_PRIVATE_KEY of the environment release, which
+# only a job that declares that environment can read, holds its key.
+# Every workflow is pinned by SHA.
 
 name: Pins
 
@@ -32,16 +33,18 @@ permissions: {}
 
 jobs:
   watch:
-    uses: outfit-rb/build-tools/.github/workflows/pins.yml@4eb44b0bd013aa92858328e5f958034a9b80012c # v0.1.1
+    uses: outfit-rb/build-tools/.github/workflows/pins.yml@2617c6563c56bc32125e4d6dc9fb881b6c6fe973 # v0.2.0
     permissions:
-      contents: write
+      contents: read
       issues: write
-      actions: write
+      actions: read
     with:
-      ref: 4eb44b0bd013aa92858328e5f958034a9b80012c # v0.1.1
+      ref: 2617c6563c56bc32125e4d6dc9fb881b6c6fe973 # v0.2.0
       # Ruby's pin stays: snapshot.yml records the snapshot of Ruby's
       # master each ruby is built from.
       snapshot: inputs/ruby-master.yml
       push: ${{ github.event_name != 'workflow_dispatch' || inputs.push }}
+      app-id: ${{ vars.RELEASE_APP_ID }}
+      app-environment: release
     secrets:
-      token: ${{ secrets.PIN_WATCH_TOKEN }}
+      app-private-key: ${{ secrets.RELEASE_APP_PRIVATE_KEY }}
