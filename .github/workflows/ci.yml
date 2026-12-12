@@ -1,6 +1,8 @@
 # The pipeline, on every push to trunk: a build of every ruby from the
 # day's snapshot of Ruby's master that inputs/ruby-master.yml records,
-# with outfit-rb/build-tools' code at the commit both calls below pin,
+# from the pins, license map, and notices in inputs/ and the
+# outfit-rb/patches submodule at patches/, with outfit-rb/build-tools'
+# code at the commit both calls below pin,
 # and setdef/Cutter's release of the run's commit when every job passed
 # and CHANGELOG.md lists something new. snapshot.yml records each day's
 # snapshot in a commit and starts this workflow on it, since Ruby serves
@@ -36,12 +38,14 @@ jobs:
       contents: read
 
   rubies:
-    uses: outfit-rb/build-tools/.github/workflows/rubies.yml@c1e9483b7ddf2f22068735e8929d63ffd14e5d80
+    uses: outfit-rb/build-tools/.github/workflows/rubies.yml@c99059d4599758ca79126a5173825b9d34777576
     permissions:
       contents: read
     with:
-      ref: c1e9483b7ddf2f22068735e8929d63ffd14e5d80
+      ref: c99059d4599758ca79126a5173825b9d34777576
       snapshot: inputs/ruby-master.yml
+      pins: inputs
+      patches: patches
 
   # Cutter's release workflow, which needs every other job: it releases
   # nothing unless each passed. !cancelled() starts it after a job
