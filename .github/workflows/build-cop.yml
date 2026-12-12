@@ -16,10 +16,12 @@
 #
 # A ruby that can't build or pass ruby/spec fails no job of CI here
 # (rubies.yml's report-failures), so a run is red only when no ruby built
-# or another job failed. Ruby serves only the newest day's snapshot, so
-# a bisect/ branch at a commit before the batch's newest record of one
-# can build no ruby, and its parent none either: the build cop then
-# reverts nothing and leaves the batch to a person.
+# or another job failed. A bisect/ branch builds the commit of Ruby's
+# master that its own inputs/ruby-master.yml names, since CI makes Ruby's
+# source from that record; a commit whose record names a day's snapshot
+# that Ruby published builds no ruby, since Ruby serves that snapshot no
+# more, and the build cop then reverts nothing and leaves the batch to a
+# person.
 #
 # Cutter reverts with git revert, which stops on a conflict when a later
 # commit changed the line beside the one a move wrote in CHANGELOG.md, as

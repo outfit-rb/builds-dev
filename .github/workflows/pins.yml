@@ -33,15 +33,15 @@ permissions: {}
 
 jobs:
   watch:
-    uses: outfit-rb/build-tools/.github/workflows/pins.yml@8db03b3ccfbf49f5ae1e6ae96c1d74cdde2d9875 # v0.9.0
+    uses: outfit-rb/build-tools/.github/workflows/pins.yml@f9f6008b680170c6455ca62faf6cd63a3d22bdc6
     permissions:
       contents: read
       issues: write
       actions: read
     with:
-      ref: 8db03b3ccfbf49f5ae1e6ae96c1d74cdde2d9875 # v0.9.0
-      # Ruby's pin stays: snapshot.yml records the snapshot of Ruby's
-      # master each ruby is built from.
+      ref: f9f6008b680170c6455ca62faf6cd63a3d22bdc6
+      # Ruby's pin stays: inputs/ruby-master.yml names the commit of Ruby's
+      # master each ruby is built from, which snapshot.yml moves.
       snapshot: inputs/ruby-master.yml
       push: ${{ github.event_name != 'workflow_dispatch' || inputs.push }}
       app-id: ${{ vars.RELEASE_APP_ID }}

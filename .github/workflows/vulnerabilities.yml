@@ -7,7 +7,7 @@
 # and closes once no such ruby holds an affected version. It pushes
 # nothing; pins.yml moves the pins, and a release takes the fix to the
 # rubies.
-# Every workflow is pinned by 8db03b3ccfbf49f5ae1e6ae96c1d74cdde2d9875. # v0.9.0
+# Every workflow is pinned by SHA.
 
 name: Vulnerabilities
 
@@ -25,12 +25,12 @@ permissions: {}
 
 jobs:
   watch:
-    uses: outfit-rb/build-tools/.github/workflows/vulnerabilities.yml@8db03b3ccfbf49f5ae1e6ae96c1d74cdde2d9875 # v0.9.0
+    uses: outfit-rb/build-tools/.github/workflows/vulnerabilities.yml@f9f6008b680170c6455ca62faf6cd63a3d22bdc6
     permissions:
       contents: read
       issues: write
     with:
-      ref: 8db03b3ccfbf49f5ae1e6ae96c1d74cdde2d9875 # v0.9.0
-      # Each ruby's Ruby is the snapshot of Ruby's master that the record
-      # at its release's commit holds.
+      ref: f9f6008b680170c6455ca62faf6cd63a3d22bdc6
+      # Each ruby's Ruby is the commit of Ruby's master that the record at
+      # its release's commit names.
       snapshot: inputs/ruby-master.yml

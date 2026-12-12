@@ -5,15 +5,20 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 Releases follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 for what Outfit promises: each release holds the ruby of each platform
-that built from one day's snapshot of Ruby's master and passed its
-checks, under the names and layout
+that built from one commit of Ruby's master and passed its checks,
+under the names and layout
 [outfit-rb/builds](https://github.com/outfit-rb/builds) documents, and
 for each platform whose ruby a release lacks, this repository has an
-open issue that says what failed. A later day's snapshot, or a platform
-added, is a minor change; a platform taken out of what Outfit builds,
-or a change to the names or layout, is a breaking one.
+open issue that says what failed. A later commit of Ruby's master, or a
+platform added, is a minor change; a platform taken out of what Outfit
+builds, or a change to the names or layout, is a breaking one.
 
 ## [Unreleased]
+
+### Changed
+
+- Ruby's master of 2026-12-12, 4.1.0-dev at [3fb5fcee16](https://github.com/ruby/ruby/tree/3fb5fcee16).
+- outfit-rb/build-tools f9f6008, from 0.9.0. Each ruby's Ruby is built from the commit of Ruby's master that the release's `inputs/ruby-master.yml` names, in Ruby's source as Ruby's `tool/make-snapshot` makes it, from the commit and Ruby's bundled gems, each checked against the SHA-256 that file pins, in place of the snapshot of Ruby's master that Ruby published that day, which Ruby serves only until it makes the next.
 
 ## [0.1.1] - 2026-12-12
 

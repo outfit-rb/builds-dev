@@ -1,19 +1,18 @@
 # The pipeline, on every push to trunk: a build of every ruby from the
-# day's snapshot of Ruby's master that inputs/ruby-master.yml records,
-# from the pins, license map, and notices in inputs/ and the
-# outfit-rb/patches submodule at patches/, with outfit-rb/build-tools'
-# code at the commit both calls below pin,
+# commit of Ruby's master that inputs/ruby-master.yml records, whose
+# source the job source makes in the run, from the pins, license map, and
+# notices in inputs/ and the outfit-rb/patches submodule at patches/,
+# with outfit-rb/build-tools' code at the commit each call below pins,
 # and setdef/Cutter's release of the run's commit when every job passed
 # and CHANGELOG.md lists something new. A ruby that can't build or pass
 # ruby/spec fails no job (rubies.yml's report-failures), so the release
 # holds every other platform's ruby, and the job issues keeps an issue
 # open for that platform until a release holds its ruby again.
-# snapshot.yml records each day's snapshot in a commit and starts this
-# workflow on it, since Ruby serves a snapshot only until it makes the
-# next.
+# snapshot.yml records the newest commit of Ruby's master each day in a
+# commit and starts this workflow on it.
 #
-# outfit-rb/build-tools' rubies.yml checks out outfit-rb/build-tools at
-# the ref it is given, which is the commit its uses line pins, and
+# outfit-rb/build-tools' workflows check out outfit-rb/build-tools at the
+# ref they are given, which is the commit their uses line pins, and
 # pins.yml moves the two together. Every action and workflow is pinned by SHA.
 
 name: CI
@@ -22,9 +21,9 @@ on:
   push:
     branches: [trunk, "release/**"]
     tags: ["v*"]
-  # snapshot.yml starts this on the commit that records the day's
-  # snapshot, and Cutter on its record commit, since a push made with a
-  # run's token starts no workflow.
+  # snapshot.yml starts this on the commit that records the newest commit
+  # of Ruby's master, and Cutter on its record commit, since a push made
+  # with a run's token starts no workflow.
   workflow_dispatch:
 
 # A run in progress is never canceled, since Cutter releases only from a
@@ -47,13 +46,29 @@ jobs:
     permissions:
       contents: read
 
-  rubies:
-    uses: outfit-rb/build-tools/.github/workflows/rubies.yml@8db03b3ccfbf49f5ae1e6ae96c1d74cdde2d9875 # v0.9.0
+  # Ruby's source at the commit of Ruby's master that
+  # inputs/ruby-master.yml names, made as Ruby makes its snapshots from
+  # the downloads the record pins, each checked against its SHA-256, as an
+  # artifact of this run that no release publishes: the record makes it
+  # again in any later run, so no build depends on a tarball Ruby still
+  # serves.
+  source:
+    uses: outfit-rb/build-tools/.github/workflows/source.yml@f9f6008b680170c6455ca62faf6cd63a3d22bdc6
     permissions:
       contents: read
     with:
-      ref: 8db03b3ccfbf49f5ae1e6ae96c1d74cdde2d9875 # v0.9.0
-      snapshot: inputs/ruby-master.yml
+      ref: f9f6008b680170c6455ca62faf6cd63a3d22bdc6
+      record: inputs/ruby-master.yml
+
+  rubies:
+    needs: source
+    uses: outfit-rb/build-tools/.github/workflows/rubies.yml@f9f6008b680170c6455ca62faf6cd63a3d22bdc6
+    permissions:
+      contents: read
+    with:
+      ref: f9f6008b680170c6455ca62faf6cd63a3d22bdc6
+      source: ${{ needs.source.outputs.artifact }}
+      source-sha256: ${{ needs.source.outputs.sha256 }}
       pins: inputs
       patches: patches
       report-failures: true
@@ -62,7 +77,7 @@ jobs:
   # nothing unless each passed. !cancelled() starts it after a job
   # failed, so that Cutter says why it holds the release.
   release:
-    needs: [version, rubies]
+    needs: [version, source, rubies]
     if: ${{ !cancelled() }}
     uses: setdef/Cutter/.github/workflows/release.yml@2d8c0b21393b2ef0c90fd01941f195eb7bf44e68 # v0.10.5
     permissions:
@@ -83,10 +98,10 @@ jobs:
   issues:
     needs: [rubies, release]
     if: ${{ !cancelled() && (github.ref == 'refs/heads/trunk' || startsWith(github.ref, 'refs/heads/release/') || startsWith(github.ref, 'refs/tags/v')) }}
-    uses: outfit-rb/build-tools/.github/workflows/ruby-issues.yml@8db03b3ccfbf49f5ae1e6ae96c1d74cdde2d9875 # v0.9.0
+    uses: outfit-rb/build-tools/.github/workflows/ruby-issues.yml@f9f6008b680170c6455ca62faf6cd63a3d22bdc6
     permissions:
       contents: read
       issues: write
     with:
-      ref: 8db03b3ccfbf49f5ae1e6ae96c1d74cdde2d9875 # v0.9.0
+      ref: f9f6008b680170c6455ca62faf6cd63a3d22bdc6
       released: ${{ needs.release.outputs.published == 'true' && needs.release.outputs.tag || '' }}

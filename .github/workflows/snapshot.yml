@@ -1,14 +1,20 @@
-# Each day, once Ruby has made the day's snapshot of its master
-# (ruby/actions' upload-tarball.yml, daily at 18:30 UTC), records it in
+# Each day, records the newest commit of Ruby's master in
 # inputs/ruby-master.yml, with its entry in CHANGELOG.md, in a commit to
-# trunk, and starts CI on that commit, with outfit-rb/build-tools'
-# snapshot.yml at the commit ci.yml pins too. Every workflow is pinned by
-# SHA.
+# trunk, and starts CI on that commit, whose job source makes Ruby's
+# source from the record and whose builds build every ruby from it. The
+# record names the commit and pins everything Ruby's source is made from
+# at it, with outfit-rb/build-tools' .github/scripts/ruby-source.sh record,
+# at the commit ci.yml pins, so CI builds it whenever it runs: a day this
+# schedule starts late, or not at all, only leaves the record at an older
+# commit. A push made with a run's token starts no workflow, so the job
+# starts CI itself, with workflow_dispatch, which actions: write grants.
+# Every action is pinned by SHA.
 
 name: Snapshot
 
 on:
   schedule:
+    # Each day, hours apart from pins.yml, which pushes to trunk too.
     - cron: "30 19 * * *"
   workflow_dispatch:
 
@@ -18,11 +24,46 @@ concurrency:
 
 permissions: {}
 
+defaults:
+  run:
+    shell: bash
+
 jobs:
   record:
-    uses: outfit-rb/build-tools/.github/workflows/snapshot.yml@8db03b3ccfbf49f5ae1e6ae96c1d74cdde2d9875 # v0.9.0
+    name: Record the newest commit of Ruby's master
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
     permissions:
       contents: write
       actions: write
-    with:
-      ref: 8db03b3ccfbf49f5ae1e6ae96c1d74cdde2d9875 # v0.9.0
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: trunk
+
+      # Under the workspace, as actions/checkout puts every repository;
+      # the commit below adds only the record and the changelog.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: outfit-rb/build-tools
+          ref: f9f6008b680170c6455ca62faf6cd63a3d22bdc6
+          path: .outfit-build-tools
+          persist-credentials: false
+
+      - name: Record the newest commit of Ruby's master
+        run: .outfit-build-tools/.github/scripts/ruby-source.sh record inputs/ruby-master.yml CHANGELOG.md
+
+      - name: Commit, push, and start CI
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add inputs/ruby-master.yml CHANGELOG.md
+          if git diff --cached --quiet; then
+            echo "Trunk records the newest commit of Ruby's master already."
+            exit 0
+          fi
+          revision=$(sed -n 's/^revision: *\([0-9a-f]\{10\}\)[0-9a-f]*$/\1/p' inputs/ruby-master.yml)
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit --quiet -m "build: build Ruby's master at $revision"
+          git push --quiet origin HEAD:trunk
+          gh workflow run ci.yml --ref trunk
