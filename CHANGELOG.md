@@ -18,11 +18,14 @@ or a change to the names or layout, is a breaking one.
 ### Added
 
 - The `arm64_windows` ruby holds LLVM's C++ runtime, `libc++.dll` and `libunwind.dll`, in `bin/`, beside `ruby.exe`, under Apache-2.0 with LLVM's exception, with its license texts in `notices/`. A gem's C++ extension compiled with MSYS2's CLANGARM64 `clang++`, or precompiled for `aarch64-mingw-ucrt` against that runtime, loads on a computer without MSYS2.
+- Each release holds an opt-in ruby for every platform beside its default ruby, its files named with `_optin` after the platform's word, such as `ruby-VERSION.macos_optin.tar.gz`. On every platform but glibc Linux, it holds the same files as the default ruby.
 
 ### Changed
 
 - Ruby's master of 2026-12-11, 4.1.0-dev at [8e92f5f0cb](https://github.com/ruby/ruby/tree/8e92f5f0cb).
 - A release holds the ruby of each platform that built and passed ruby/spec, and leaves out the others; for each platform left out, an open issue in this repository says what failed, with a link to the run, until a release holds that platform's ruby again.
 - Each ruby holds the Common CA Database's root certificates that Mozilla trusts for TLS, from webpki-root-certs 1.0.12, under CDLA-Permissive-2.0, in place of Mozilla's CA certificates as curl publishes them, under MPL-2.0. The bundle is where it was, `libexec/cert.pem`, or `lib/ruby/ABI/etc/ssl/cert.pem` on Windows, and holds 112 certificates. Of the 113 in curl's extract of 2026-12-03, it leaves out DigiCert Trusted Root G4, which the Common CA Database's report of Mozilla's root store doesn't list as trusted for TLS.
-- outfit-rb/build-tools 0.5.1, from c99059d.
+- The default rubies of `x86_64_linux` and `arm64_linux` hold no libxcrypt. Their `String#crypt` computes the traditional DES hash and no other: a salt of another format, such as SHA-512's `$6$...`, gives a DES hash and raises no error. Their opt-in rubies hold libxcrypt, for its other formats, and only they have an `lgpl-sources.tar.gz`, with its source.
+- No ruby holds the Silk icons of rdoc's Darkfish template, which nothing in rdoc uses.
+- outfit-rb/build-tools 0.6.0, from c99059d.
 - outfit-rb/patches 6a0fd46, from 57ea2bb.
