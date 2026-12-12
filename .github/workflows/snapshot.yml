@@ -20,9 +20,9 @@ permissions: {}
 
 jobs:
   record:
-    uses: outfit-rb/build-tools/.github/workflows/snapshot.yml@939fc4e1845231d8392f947f5efc35208be8683d # v0.8.3
+    uses: outfit-rb/build-tools/.github/workflows/snapshot.yml@6ce0eebb76e3b629d304fd93eea679acb2203f0c # v0.8.6
     permissions:
       contents: write
       actions: write
     with:
-      ref: 939fc4e1845231d8392f947f5efc35208be8683d # v0.8.3
+      ref: 6ce0eebb76e3b629d304fd93eea679acb2203f0c # v0.8.6
