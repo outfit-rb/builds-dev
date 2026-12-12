@@ -1,0 +1,13 @@
+# The tools that ci.yml's job "source" runs to make Ruby's source at a
+# commit with Ruby's tool/make-snapshot, as Ruby makes its snapshots: a
+# Ruby to run that script and the generators of Ruby's source, which
+# Ruby's master takes from Ruby 3.1 on as its BASERUBY; and autoconf,
+# which makes Ruby's configure. Ruby's master needs no bison, since it
+# builds its parser with the Lrama in its tool/lrama. The runner's git,
+# make, Perl, and m4 do the rest. mise-action installs mise at the version
+# below; an older mise stops here.
+min_version = "2026.10.11"
+
+[tools]
+ruby = "4.0.10"
+"conda:autoconf" = "2.72"

@@ -1,5 +1,6 @@
 # The pipeline, on every push to trunk: a build of every ruby from the
-# day's snapshot of Ruby's master that inputs/ruby-master.yml records,
+# day's snapshot of Ruby's master that inputs/ruby-master.yml records, or
+# from the commit of Ruby's master it names instead (the job source),
 # from the pins, license map, and notices in inputs/ and the
 # outfit-rb/patches submodule at patches/, with outfit-rb/build-tools'
 # code at the commit both calls below pin,
@@ -37,13 +38,85 @@ jobs:
     permissions:
       contents: read
 
+  # Ruby's source at the commit of Ruby's master that
+  # inputs/ruby-master.yml names, when it names one in place of a day's
+  # snapshot: Ruby serves only the newest day's snapshot, so this makes
+  # the tarball as Ruby makes its snapshots, with tool/make-snapshot and
+  # the tools mise.toml pins, and rubies.yml builds every ruby from it,
+  # checked against the SHA-256 this job computes. For a record of a
+  # day's snapshot it makes nothing, and rubies.yml builds from the
+  # snapshot's URL.
+  source:
+    name: Ruby's source
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    outputs:
+      artifact: ${{ steps.make.outputs.artifact }}
+      sha256: ${{ steps.make.outputs.sha256 }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Read the commit the record names
+        id: record
+        run: |
+          commit=$(sed -n "s/^commit: *[\"']\{0,1\}\([0-9a-f]\{40\}\)[\"']\{0,1\} *$/\1/p" inputs/ruby-master.yml)
+          echo "commit=$commit" >> "$GITHUB_OUTPUT"
+
+      - uses: jdx/mise-action@82a612c5ab8bcda7cc5db6b7e81a8e7584c3dc6e # v5.2.3
+        if: steps.record.outputs.commit != ''
+        with:
+          cache: false
+          version: 2026.10.11
+
+      # On a branch named master that tracks origin's master, at the
+      # commit: tool/make-snapshot exports the branch the checkout is on,
+      # and stops on a branch with no upstream.
+      - name: Check out Ruby's master at the commit
+        if: steps.record.outputs.commit != ''
+        timeout-minutes: 10
+        env:
+          COMMIT: ${{ steps.record.outputs.commit }}
+        run: |
+          git init --quiet "$RUNNER_TEMP/ruby"
+          cd "$RUNNER_TEMP/ruby"
+          git remote add origin https://github.com/ruby/ruby.git
+          git -c http.lowSpeedLimit=1000 -c http.lowSpeedTime=60 fetch --quiet --depth 1 origin "+$COMMIT:refs/remotes/origin/master"
+          git checkout --quiet -b master --track origin/master
+
+      # The artifact's name can't begin with ruby-, which names each of
+      # rubies.yml's builds' artifacts.
+      - name: Make the tarball with Ruby's tool/make-snapshot
+        if: steps.record.outputs.commit != ''
+        id: make
+        run: |
+          mise x -- ruby "$RUNNER_TEMP/ruby/tool/make-snapshot" -srcdir="$RUNNER_TEMP/ruby" -archname=ruby-source -packages=gzip "$RUNNER_TEMP/source"
+          echo "artifact=source" >> "$GITHUB_OUTPUT"
+          echo "sha256=$(sha256sum "$RUNNER_TEMP/source/ruby-source.tar.gz" | cut -d ' ' -f 1)" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: steps.record.outputs.commit != ''
+        with:
+          name: ${{ steps.make.outputs.artifact }}
+          path: ${{ runner.temp }}/source/ruby-source.tar.gz
+          if-no-files-found: error
+          # The tarball is compressed already.
+          compression-level: 0
+          retention-days: 7
+
   rubies:
-    uses: outfit-rb/build-tools/.github/workflows/rubies.yml@2617c6563c56bc32125e4d6dc9fb881b6c6fe973 # v0.2.0
+    needs: source
+    uses: outfit-rb/build-tools/.github/workflows/rubies.yml@1cede97041a422441bfb13bea811481e8fc58b6c
     permissions:
       contents: read
     with:
-      ref: 2617c6563c56bc32125e4d6dc9fb881b6c6fe973 # v0.2.0
-      snapshot: inputs/ruby-master.yml
+      ref: 1cede97041a422441bfb13bea811481e8fc58b6c
+      snapshot: ${{ needs.source.outputs.artifact == '' && 'inputs/ruby-master.yml' || '' }}
+      source: ${{ needs.source.outputs.artifact }}
+      source-sha256: ${{ needs.source.outputs.sha256 }}
       pins: inputs
       patches: patches
 
@@ -51,7 +124,7 @@ jobs:
   # nothing unless each passed. !cancelled() starts it after a job
   # failed, so that Cutter says why it holds the release.
   release:
-    needs: [version, rubies]
+    needs: [version, source, rubies]
     if: ${{ !cancelled() }}
     uses: setdef/Cutter/.github/workflows/release.yml@2d8c0b21393b2ef0c90fd01941f195eb7bf44e68 # v0.10.5
     permissions:
