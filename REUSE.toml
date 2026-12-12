@@ -35,8 +35,8 @@ SPDX-License-Identifier = "CC0-1.0 OR Apache-2.0 OR Apache-2.0 WITH LLVM-excepti
 [[annotations]]
 path = "inputs/notices/ca-certificates/**"
 precedence = "override"
-SPDX-FileCopyrightText = "Mozilla Foundation"
-SPDX-License-Identifier = "MPL-2.0"
+SPDX-FileCopyrightText = "The Linux Foundation"
+SPDX-License-Identifier = "CDLA-Permissive-2.0"
 
 [[annotations]]
 path = "inputs/notices/jdx-ruby/**"
