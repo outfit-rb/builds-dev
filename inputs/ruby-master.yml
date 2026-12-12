@@ -1,2 +1,6 @@
 ---
-commit: 1e2f738477fd8d5b3e51f55dd5c4122831db1ea4
+date: '2026-12-11'
+url: https://cache.ruby-lang.org/pub/ruby/snapshot/snapshot-master.tar.gz
+sha256: d965cf6f9041fc0b6a66c984c19df7782f2ace1c817aef8a1603fe7e94abf868
+revision: 8e92f5f0cb
+version: 4.1.0-dev
