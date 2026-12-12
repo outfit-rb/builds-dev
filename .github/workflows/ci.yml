@@ -5,9 +5,13 @@
 # outfit-rb/patches submodule at patches/, with outfit-rb/build-tools'
 # code at the commit both calls below pin,
 # and setdef/Cutter's release of the run's commit when every job passed
-# and CHANGELOG.md lists something new. snapshot.yml records each day's
-# snapshot in a commit and starts this workflow on it, since Ruby serves
-# a snapshot only until it makes the next.
+# and CHANGELOG.md lists something new. A ruby that can't build or pass
+# ruby/spec fails no job (rubies.yml's report-failures), so the release
+# holds every other platform's ruby, and the job issues keeps an issue
+# open for that platform until a release holds its ruby again.
+# snapshot.yml records each day's snapshot in a commit and starts this
+# workflow on it, since Ruby serves a snapshot only until it makes the
+# next.
 #
 # outfit-rb/build-tools' rubies.yml checks out outfit-rb/build-tools at
 # the ref it is given, which is the commit its uses line pins, and
@@ -119,6 +123,7 @@ jobs:
       source-sha256: ${{ needs.source.outputs.sha256 }}
       pins: inputs
       patches: patches
+      report-failures: true
 
   # Cutter's release workflow, which needs every other job: it releases
   # nothing unless each passed. !cancelled() starts it after a job
@@ -133,3 +138,19 @@ jobs:
       issues: write
     with:
       artifact: release
+
+  # An issue for each platform whose ruby the run couldn't release, with
+  # what failed and a link to the run, and the close of each such issue
+  # once the release holds that platform's ruby. It needs the release
+  # job, so Cutter doesn't count it among the jobs that must pass before
+  # a release, and it runs whether the release job published or not.
+  issues:
+    needs: [rubies, release]
+    if: ${{ !cancelled() }}
+    uses: outfit-rb/build-tools/.github/workflows/ruby-issues.yml@dda85ae26bf80d5326c9874f35e0c3a4a77a8414 # v0.3.2
+    permissions:
+      contents: read
+      issues: write
+    with:
+      ref: dda85ae26bf80d5326c9874f35e0c3a4a77a8414 # v0.3.2
+      released: ${{ needs.release.outputs.published == 'true' && needs.release.outputs.tag || '' }}
