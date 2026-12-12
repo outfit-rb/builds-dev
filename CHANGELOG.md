@@ -15,6 +15,8 @@ builds, or a change to the names or layout, is a breaking one.
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-12
+
 ### Changed
 
 - **Breaking:** outfit-rb/build-tools 0.11.1, from f9f6008. The `arm64_linux` ruby needs glibc 2.39 or later, where it needed glibc 2.28: every program holds the start code of the glibc it was built against, and glibc's start code for ARM64 carries glibc's linking exception only from glibc 2.37, so this ruby is built against glibc 2.39. The `arm64_linux_optin` ruby still needs glibc 2.28, and holds glibc 2.28's start code, under LGPL-2.1-or-later, in its `bin/ruby`; it carries, in `notices/sources/glibc/`, the source of that glibc and the rest of `bin/ruby`'s object code, with how to link `bin/ruby` again, as its `lgpl-sources.tar.gz` does. The `x86_64_linux` and `x86_64_linux_optin` rubies still need glibc 2.28.
@@ -59,7 +61,8 @@ builds, or a change to the names or layout, is a breaking one.
 
 - Each ruby's `notices/NOTICES.txt` holds, as `ruby/LEGAL`, the `LEGAL` of the snapshot of Ruby's master the ruby is built from. It held a copy from another Ruby, which had no entry for `win32/vcpkg-ports/mimalloc` and listed `ext/json/ext/vendor/ryu.h` where the snapshot's `LEGAL` lists `ext/json/vendor/fast_float_parser.h`.
 
-[Unreleased]: https://github.com/outfit-rb/builds-dev/compare/v0.1.2...HEAD
+[Unreleased]: https://github.com/outfit-rb/builds-dev/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/outfit-rb/builds-dev/releases/tag/v0.2.0
 [0.1.2]: https://github.com/outfit-rb/builds-dev/releases/tag/v0.1.2
 [0.1.1]: https://github.com/outfit-rb/builds-dev/releases/tag/v0.1.1
 [0.1.0]: https://github.com/outfit-rb/builds-dev/releases/tag/v0.1.0
