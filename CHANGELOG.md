@@ -22,6 +22,10 @@ builds, or a change to the names or layout, is a breaking one.
 
 ### Changed
 
+- The musl Linux and Android rubies trust the computer's CA certificate file, the first of `/etc/ssl/certs/ca-certificates.crt`, `/etc/pki/tls/certs/ca-bundle.crt`, `/etc/ssl/ca-bundle.pem`, and `/etc/ssl/cert.pem` that they can read, and their own `libexec/cert.pem` only where the computer has none of those files, as the macOS and glibc Linux rubies do. A ruby that trusts its own file finds it through `SSL_CERT_FILE`, which its `openssl.rb` sets, as the macOS and glibc Linux rubies' does, in place of `PORTABLE_RUBY_SSL_CERT_FILE`, which no ruby sets or reads. The iOS and Windows rubies look at none of the computer's files.
+- Every ruby leaves out its own CA certificate file when `SSL_CERT_DIR` is set, as it does when `SSL_CERT_FILE` is, and the Android ruby's OpenSSL reads the folder in `SSL_CERT_DIR` in an app.
+- The notices and SBOM of the musl Linux, Android, iOS, and Windows rubies list the code Outfit's patches took from jdx/ruby, in place of rv-ruby's.
+- outfit-rb/patches 15d4018, from b912799.
 - outfit-rb/build-tools 0.17.8, from 0.17.0.
 
 ## [0.2.4] - 2026-12-13
