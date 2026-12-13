@@ -15,6 +15,11 @@ builds, or a change to the names or layout, is a breaking one.
 
 ## [Unreleased]
 
+### Changed
+
+- outfit-rb/build-tools 0.16.3, from 0.15.2.
+- outfit-rb/patches d8019f7, from cfccc85.
+
 ## [0.2.2] - 2026-12-13
 
 ### Changed
