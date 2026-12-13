@@ -26,7 +26,7 @@ builds, or a change to the names or layout, is a breaking one.
 - Every ruby leaves out its own CA certificate file when `SSL_CERT_DIR` is set, as it does when `SSL_CERT_FILE` is, and the Android ruby's OpenSSL reads the folder in `SSL_CERT_DIR` in an app.
 - The notices and SBOM of the musl Linux, Android, iOS, and Windows rubies list the code Outfit's patches took from jdx/ruby, in place of rv-ruby's.
 - outfit-rb/patches 15d4018, from b912799.
-- outfit-rb/build-tools 0.17.8, from 0.17.0.
+- **Breaking:** outfit-rb/build-tools 0.19.0, from 0.17.0. A release holds each ruby's bundle of sources as `ruby-VERSION.WORD.sources.tar.gz`, which `ruby-VERSION.WORD.lgpl-sources.tar.gz` named before, and the bundle's top folder is `ruby-WORD-sources`. The notices and SBOM of each ruby give the new name. Download the bundle by its new name.
 
 ## [0.2.4] - 2026-12-13
 
