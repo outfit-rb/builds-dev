@@ -46,7 +46,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: outfit-rb/build-tools
-          ref: 4d8c311cdcdf662663a39ca15f664c68a8797aa1 # v0.17.0
+          ref: 9a9339aa56972d18cc30a4210794648a5acac00a # v0.17.8
           path: .outfit-build-tools
           persist-credentials: false
 

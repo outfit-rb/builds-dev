@@ -15,6 +15,15 @@ builds, or a change to the names or layout, is a breaking one.
 
 ## [Unreleased]
 
+### Added
+
+- The notices and SBOM of the Windows rubies list the bundled gem win32ole under `(Ruby OR BSD-2-Clause) AND (GPL-1.0-or-later OR Artistic-1.0-Perl)`, and each Windows ruby carries the gem as `notices/sources/ruby/gems/win32ole-*.gem`.
+- Each Windows ruby carries Ruby's `win32/win32.c` and `include/ruby/win32.h` in `notices/sources/ruby/`, and its notices and SBOM list them under `GPL-1.0-or-later OR Artistic-1.0-Perl`.
+
+### Changed
+
+- outfit-rb/build-tools 0.17.8, from 0.17.0.
+
 ## [0.2.4] - 2026-12-13
 
 ### Added
