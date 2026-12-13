@@ -19,6 +19,11 @@ builds, or a change to the names or layout, is a breaking one.
 
 - The notices and SBOM of the iOS ruby list the code that Outfit's build took from xord/cruby, under MIT, with xord/cruby's license text.
 
+### Changed
+
+- outfit-rb/build-tools 0.17.0, from 0.16.3.
+- outfit-rb/patches b912799, from d8019f7.
+
 ## [0.2.3] - 2026-12-13
 
 ### Changed
