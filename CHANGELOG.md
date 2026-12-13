@@ -15,6 +15,8 @@ builds, or a change to the names or layout, is a breaking one.
 
 ## [Unreleased]
 
+## [0.2.1] - 2026-12-13
+
 ### Changed
 
 - outfit-rb/build-tools 0.15.1, from 0.11.1. Each ruby's `NOTICES.txt` carries the text of every license and exception its SBOM names. Its SBOM gives each file the license of the code the file is made of, where it gave `NOASSERTION`, and each `LicenseRef-` license's full text. The notices and SBOM also list the code of others that Ruby's `LEGAL` lists, each with its license; the three IBM mapping tables of Ruby's Big5 transcoder; and the C library's start files that the linker puts into the ruby's programs and libraries: glibc's in the glibc rubies, musl's in the musl rubies, and bionic's in the Android ruby.
@@ -68,7 +70,8 @@ builds, or a change to the names or layout, is a breaking one.
 
 - Each ruby's `notices/NOTICES.txt` holds, as `ruby/LEGAL`, the `LEGAL` of the snapshot of Ruby's master the ruby is built from. It held a copy from another Ruby, which had no entry for `win32/vcpkg-ports/mimalloc` and listed `ext/json/ext/vendor/ryu.h` where the snapshot's `LEGAL` lists `ext/json/vendor/fast_float_parser.h`.
 
-[Unreleased]: https://github.com/outfit-rb/builds-dev/compare/v0.2.0...HEAD
+[Unreleased]: https://github.com/outfit-rb/builds-dev/compare/v0.2.1...HEAD
+[0.2.1]: https://github.com/outfit-rb/builds-dev/releases/tag/v0.2.1
 [0.2.0]: https://github.com/outfit-rb/builds-dev/releases/tag/v0.2.0
 [0.1.2]: https://github.com/outfit-rb/builds-dev/releases/tag/v0.1.2
 [0.1.1]: https://github.com/outfit-rb/builds-dev/releases/tag/v0.1.1
