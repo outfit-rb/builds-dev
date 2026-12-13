@@ -15,6 +15,8 @@ builds, or a change to the names or layout, is a breaking one.
 
 ## [Unreleased]
 
+## [0.2.5] - 2026-12-13
+
 ### Added
 
 - The notices and SBOM of the Windows rubies list the bundled gem win32ole under `(Ruby OR BSD-2-Clause) AND (GPL-1.0-or-later OR Artistic-1.0-Perl)`, and each Windows ruby carries the gem as `notices/sources/ruby/gems/win32ole-*.gem`.
@@ -22,11 +24,7 @@ builds, or a change to the names or layout, is a breaking one.
 
 ### Changed
 
-- The musl Linux and Android rubies trust the computer's CA certificate file, the first of `/etc/ssl/certs/ca-certificates.crt`, `/etc/pki/tls/certs/ca-bundle.crt`, `/etc/ssl/ca-bundle.pem`, and `/etc/ssl/cert.pem` that they can read, and their own `libexec/cert.pem` only where the computer has none of those files, as the macOS and glibc Linux rubies do. A ruby that trusts its own file finds it through `SSL_CERT_FILE`, which its `openssl.rb` sets, as the macOS and glibc Linux rubies' does, in place of `PORTABLE_RUBY_SSL_CERT_FILE`, which no ruby sets or reads. The iOS and Windows rubies look at none of the computer's files.
-- Every ruby leaves out its own CA certificate file when `SSL_CERT_DIR` is set, as it does when `SSL_CERT_FILE` is, and the Android ruby's OpenSSL reads the folder in `SSL_CERT_DIR` in an app.
-- The notices and SBOM of the musl Linux, Android, iOS, and Windows rubies list the code Outfit's patches took from jdx/ruby, in place of rv-ruby's.
-- outfit-rb/patches 15d4018, from b912799.
-- **Breaking:** outfit-rb/build-tools 0.19.0, from 0.17.0. A release holds each ruby's bundle of sources as `ruby-VERSION.WORD.sources.tar.gz`, which `ruby-VERSION.WORD.lgpl-sources.tar.gz` named before, and the bundle's top folder is `ruby-WORD-sources`. The notices and SBOM of each ruby give the new name. Download the bundle by its new name.
+- outfit-rb/build-tools 0.17.8, from 0.17.0.
 
 ## [0.2.4] - 2026-12-13
 
@@ -108,7 +106,8 @@ builds, or a change to the names or layout, is a breaking one.
 
 - Each ruby's `notices/NOTICES.txt` holds, as `ruby/LEGAL`, the `LEGAL` of the snapshot of Ruby's master the ruby is built from. It held a copy from another Ruby, which had no entry for `win32/vcpkg-ports/mimalloc` and listed `ext/json/ext/vendor/ryu.h` where the snapshot's `LEGAL` lists `ext/json/vendor/fast_float_parser.h`.
 
-[Unreleased]: https://github.com/outfit-rb/builds-dev/compare/v0.2.4...HEAD
+[Unreleased]: https://github.com/outfit-rb/builds-dev/compare/v0.2.5...HEAD
+[0.2.5]: https://github.com/outfit-rb/builds-dev/releases/tag/v0.2.5
 [0.2.4]: https://github.com/outfit-rb/builds-dev/releases/tag/v0.2.4
 [0.2.3]: https://github.com/outfit-rb/builds-dev/releases/tag/v0.2.3
 [0.2.2]: https://github.com/outfit-rb/builds-dev/releases/tag/v0.2.2
