@@ -15,6 +15,10 @@ builds, or a change to the names or layout, is a breaking one.
 
 ## [Unreleased]
 
+### Added
+
+- The notices and SBOM of the iOS ruby list the code that Outfit's build took from xord/cruby, under MIT, with xord/cruby's license text.
+
 ## [0.2.3] - 2026-12-13
 
 ### Changed
