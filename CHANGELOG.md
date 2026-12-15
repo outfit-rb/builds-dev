@@ -15,6 +15,10 @@ builds, or a change to the names or layout, is a breaking one.
 
 ## [Unreleased]
 
+### Changed
+
+- outfit-rb/build-tools 0.19.4, from 0.19.1.
+
 ## [0.2.7] - 2026-12-14
 
 ### Changed

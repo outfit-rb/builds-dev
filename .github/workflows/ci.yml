@@ -53,20 +53,20 @@ jobs:
   # again in any later run, so no build depends on a tarball Ruby still
   # serves.
   source:
-    uses: outfit-rb/build-tools/.github/workflows/source.yml@5bd945b210c2e27239706ec1a83933d40c86943a # v0.19.1
+    uses: outfit-rb/build-tools/.github/workflows/source.yml@88f16d0240808c511cc3073b1e3ba23d7888c089 # v0.19.4
     permissions:
       contents: read
     with:
-      ref: 5bd945b210c2e27239706ec1a83933d40c86943a # v0.19.1
+      ref: 88f16d0240808c511cc3073b1e3ba23d7888c089 # v0.19.4
       record: inputs/ruby-master.yml
 
   rubies:
     needs: source
-    uses: outfit-rb/build-tools/.github/workflows/rubies.yml@5bd945b210c2e27239706ec1a83933d40c86943a # v0.19.1
+    uses: outfit-rb/build-tools/.github/workflows/rubies.yml@88f16d0240808c511cc3073b1e3ba23d7888c089 # v0.19.4
     permissions:
       contents: read
     with:
-      ref: 5bd945b210c2e27239706ec1a83933d40c86943a # v0.19.1
+      ref: 88f16d0240808c511cc3073b1e3ba23d7888c089 # v0.19.4
       source: ${{ needs.source.outputs.artifact }}
       source-sha256: ${{ needs.source.outputs.sha256 }}
       pins: inputs
@@ -98,10 +98,10 @@ jobs:
   issues:
     needs: [rubies, release]
     if: ${{ !cancelled() && (github.ref == 'refs/heads/trunk' || startsWith(github.ref, 'refs/heads/release/') || startsWith(github.ref, 'refs/tags/v')) }}
-    uses: outfit-rb/build-tools/.github/workflows/ruby-issues.yml@5bd945b210c2e27239706ec1a83933d40c86943a # v0.19.1
+    uses: outfit-rb/build-tools/.github/workflows/ruby-issues.yml@88f16d0240808c511cc3073b1e3ba23d7888c089 # v0.19.4
     permissions:
       contents: read
       issues: write
     with:
-      ref: 5bd945b210c2e27239706ec1a83933d40c86943a # v0.19.1
+      ref: 88f16d0240808c511cc3073b1e3ba23d7888c089 # v0.19.4
       released: ${{ needs.release.outputs.published == 'true' && needs.release.outputs.tag || '' }}
