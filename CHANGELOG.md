@@ -15,6 +15,8 @@ builds, or a change to the names or layout, is a breaking one.
 
 ## [Unreleased]
 
+## [0.2.13] - 2026-12-16
+
 ### Changed
 
 - Ruby's master of 2026-12-16, 4.1.0-dev at [a616f0053a](https://github.com/ruby/ruby/tree/a616f0053a).
@@ -158,7 +160,8 @@ builds, or a change to the names or layout, is a breaking one.
 
 - Each ruby's `notices/NOTICES.txt` holds, as `ruby/LEGAL`, the `LEGAL` of the snapshot of Ruby's master the ruby is built from. It held a copy from another Ruby, which had no entry for `win32/vcpkg-ports/mimalloc` and listed `ext/json/ext/vendor/ryu.h` where the snapshot's `LEGAL` lists `ext/json/vendor/fast_float_parser.h`.
 
-[Unreleased]: https://github.com/outfit-rb/builds-dev/compare/v0.2.12...HEAD
+[Unreleased]: https://github.com/outfit-rb/builds-dev/compare/v0.2.13...HEAD
+[0.2.13]: https://github.com/outfit-rb/builds-dev/releases/tag/v0.2.13
 [0.2.12]: https://github.com/outfit-rb/builds-dev/releases/tag/v0.2.12
 [0.2.11]: https://github.com/outfit-rb/builds-dev/releases/tag/v0.2.11
 [0.2.10]: https://github.com/outfit-rb/builds-dev/releases/tag/v0.2.10
