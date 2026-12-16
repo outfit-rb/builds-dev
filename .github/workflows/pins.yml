@@ -33,13 +33,13 @@ permissions: {}
 
 jobs:
   watch:
-    uses: outfit-rb/build-tools/.github/workflows/pins.yml@bc2ac84f082312783919fcff1025dfc10c2c1e6a # v0.20.1
+    uses: outfit-rb/build-tools/.github/workflows/pins.yml@53204ce30beff34faab6378adfe9ecf98ee50670 # v0.20.2
     permissions:
       contents: read
       issues: write
       actions: read
     with:
-      ref: bc2ac84f082312783919fcff1025dfc10c2c1e6a # v0.20.1
+      ref: 53204ce30beff34faab6378adfe9ecf98ee50670 # v0.20.2
       # Ruby's pin stays: inputs/ruby-master.yml names the commit of Ruby's
       # master each ruby is built from, which snapshot.yml moves.
       snapshot: inputs/ruby-master.yml
