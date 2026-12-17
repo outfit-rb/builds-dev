@@ -15,6 +15,10 @@ builds, or a change to the names or layout, is a breaking one.
 
 ## [Unreleased]
 
+### Changed
+
+- outfit-rb/patches 01084a8, from d0e0b97.
+
 ## [0.2.15] - 2026-12-17
 
 ### Changed
