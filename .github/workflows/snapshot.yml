@@ -9,6 +9,17 @@
 # commit. A push made with a run's token starts no workflow, so the job
 # starts CI itself, with workflow_dispatch, which actions: write grants.
 # Every action is pinned by SHA.
+#
+# The day master moves to a new line, such as 4.2.0-dev, the patches
+# submodule has no folder for it: outfit-rb/patches' snapshot makes that
+# folder at the same hour, and pins.yml moves the submodule to it at its
+# next run. CI's build of such a record fails every ruby, and the run is
+# red. So the job commits a record only when the submodule has a series
+# for the record's line, and otherwise keeps trunk's record, which the
+# next day's run moves once pins.yml has moved the submodule. Moving the
+# submodule here instead would skip the holds pins.yml keeps on reverted
+# moves, and patches' CI passes on the folder only after patches'
+# snapshot, which starts at the same hour, has pushed it.
 
 name: Snapshot
 
@@ -40,6 +51,9 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: trunk
+          # The patches the record is built with, which the job looks in
+          # for the folder of master's line.
+          submodules: true
 
       # Under the workspace, as actions/checkout puts every repository;
       # the commit below adds only the record and the changelog.
@@ -60,6 +74,11 @@ jobs:
           git add inputs/ruby-master.yml CHANGELOG.md
           if git diff --cached --quiet; then
             echo "Trunk records the newest commit of Ruby's master already."
+            exit 0
+          fi
+          line=$(sed -n 's/^version: *\([0-9]*\.[0-9]*\)\..*$/\1/p' inputs/ruby-master.yml)
+          if [ ! -f "patches/${line:?inputs/ruby-master.yml has no version}/series.yml" ]; then
+            echo "::notice::Ruby's master is of the line $line, which the patches submodule has no series for, so the job leaves trunk's record as it is until pins.yml moves the submodule to a commit of outfit-rb/patches that has them."
             exit 0
           fi
           revision=$(sed -n 's/^revision: *\([0-9a-f]\{10\}\)[0-9a-f]*$/\1/p' inputs/ruby-master.yml)
