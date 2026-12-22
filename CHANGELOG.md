@@ -17,7 +17,7 @@ builds, or a change to the names or layout, is a breaking one.
 
 ### Changed
 
-- outfit-rb/build-tools 0.22.13, from 0.22.12.
+- outfit-rb/build-tools 0.22.14, from 0.22.12.
 
 ### Fixed
 

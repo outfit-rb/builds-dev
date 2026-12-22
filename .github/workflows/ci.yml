@@ -61,11 +61,11 @@ jobs:
   # again in any later run, so no build depends on a tarball Ruby still
   # serves.
   source:
-    uses: outfit-rb/build-tools/.github/workflows/source.yml@cbb68065e6459dfb22d72c5793037452e0057d15 # v0.22.13
+    uses: outfit-rb/build-tools/.github/workflows/source.yml@e5b89efa331f65936365bc960d1176aa0aba31ec # v0.22.14
     permissions:
       contents: read
     with:
-      ref: cbb68065e6459dfb22d72c5793037452e0057d15 # v0.22.13
+      ref: e5b89efa331f65936365bc960d1176aa0aba31ec # v0.22.14
       record: inputs/ruby-master.yml
 
   # Whether an earlier run built and checked the rubies of this commit's
@@ -120,11 +120,11 @@ jobs:
   # skipped, since Cutter releases nothing from a run with a skipped job.
   rubies:
     needs: [version, proof, source]
-    uses: outfit-rb/build-tools/.github/workflows/rubies.yml@cbb68065e6459dfb22d72c5793037452e0057d15 # v0.22.13
+    uses: outfit-rb/build-tools/.github/workflows/rubies.yml@e5b89efa331f65936365bc960d1176aa0aba31ec # v0.22.14
     permissions:
       contents: read
     with:
-      ref: cbb68065e6459dfb22d72c5793037452e0057d15 # v0.22.13
+      ref: e5b89efa331f65936365bc960d1176aa0aba31ec # v0.22.14
       source: ${{ needs.source.outputs.artifact }}
       source-sha256: ${{ needs.source.outputs.sha256 }}
       pins: inputs
@@ -172,10 +172,10 @@ jobs:
   issues:
     needs: [rubies, release]
     if: ${{ !cancelled() && (github.ref == 'refs/heads/trunk' || startsWith(github.ref, 'refs/heads/release/') || startsWith(github.ref, 'refs/tags/v')) }}
-    uses: outfit-rb/build-tools/.github/workflows/ruby-issues.yml@cbb68065e6459dfb22d72c5793037452e0057d15 # v0.22.13
+    uses: outfit-rb/build-tools/.github/workflows/ruby-issues.yml@e5b89efa331f65936365bc960d1176aa0aba31ec # v0.22.14
     permissions:
       contents: read
       issues: write
     with:
-      ref: cbb68065e6459dfb22d72c5793037452e0057d15 # v0.22.13
+      ref: e5b89efa331f65936365bc960d1176aa0aba31ec # v0.22.14
       released: ${{ needs.release.outputs.published == 'true' && needs.release.outputs.tag || '' }}
