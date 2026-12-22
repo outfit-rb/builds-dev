@@ -18,6 +18,7 @@ builds, or a change to the names or layout, is a breaking one.
 ### Changed
 
 - The ARM64 Windows opt-in ruby is built without GMP, so `Integer::GMP_VERSION` is undefined in it. 0.3.0's entry lists that ruby among those that hold GMP, but 0.3.0 has no ruby for ARM64 Windows.
+- outfit-rb/build-tools 0.22.13, from 0.22.12.
 
 ## [0.3.0] - 2026-12-22
 
