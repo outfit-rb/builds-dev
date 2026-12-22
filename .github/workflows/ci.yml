@@ -14,13 +14,21 @@
 # outfit-rb/build-tools' workflows check out outfit-rb/build-tools at the
 # ref they are given, which is the commit their uses line pins, and
 # pins.yml moves the two together. Every action and workflow is pinned by SHA.
+#
+# A commit whose files, apart from those that reach no ruby, are those of
+# a commit whose rubies passed builds no ruby, unless the run would
+# release (the job proof).
 
 name: CI
 
 on:
   push:
     branches: [trunk, "release/**"]
-    tags: ["v*"]
+    # No other tag: Cutter tags every other release in the run that built
+    # its rubies, some with the App's token, whose pushes start workflows,
+    # and the run for such a tag would build every ruby again. A person
+    # pushes v1.0.0, which Cutter never picks, and its run releases it.
+    tags: [v1.0.0]
   # snapshot.yml starts this on the commit that records the newest commit
   # of Ruby's master, and Cutter on its record commit, since a push made
   # with a run's token starts no workflow.
@@ -60,8 +68,58 @@ jobs:
       ref: c12f9f09b97709409863f61db30a32f490a92c72 # v0.22.12
       record: inputs/ruby-master.yml
 
+  # Whether an earlier run built and checked the rubies of this commit's
+  # files, apart from those that reach no ruby: whether no other file
+  # differs from the commit of one of the newest successful runs of this
+  # workflow on trunk, or from that of the newest release, which the run of
+  # Cutter's record commit can need, since it starts while the run that
+  # released is still going. It compares whole trees, never what a push
+  # changed, so a change whose own run a newer push replaced, or failed,
+  # still counts. A file that the list of those that reach no ruby lacks
+  # builds every ruby, so a new file builds them until someone adds it,
+  # and this file has to stay off the list.
+  proof:
+    name: Look for a run that proved these rubies
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      # Listing the runs of this workflow.
+      actions: read
+    outputs:
+      proven: ${{ steps.proof.outputs.proven }}
+    steps:
+      # With the whole history and the tags, since the step compares files
+      # with earlier commits.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Compare the commit with those whose rubies passed
+        id: proof
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          echo "Asking GitHub for the newest successful runs of CI on trunk, and for the newest release" >&2
+          runs=$(timeout 60 gh api "repos/$GITHUB_REPOSITORY/actions/workflows/ci.yml/runs?branch=trunk&status=success&per_page=50" --jq '.workflow_runs[].head_sha')
+          release=$(timeout 60 gh api "repos/$GITHUB_REPOSITORY/releases/latest" --jq .tag_name)
+          proven=false
+          for commit in $runs "refs/tags/$release"; do
+            if git diff --quiet --ignore-submodules=none "$commit" HEAD -- . \
+              ':(exclude,glob)*.md' ':(exclude,glob)LICENSES/**' ':(exclude)REUSE.toml' \
+              ':(exclude).github/workflows/build-cop.yml' ':(exclude).github/workflows/pins.yml' ':(exclude).github/workflows/snapshot.yml' ':(exclude).github/workflows/vulnerabilities.yml'; then
+              echo "$commit built and checked these rubies, and passed"
+              proven=true
+              break
+            fi
+          done
+          echo "proven=$proven" >> "$GITHUB_OUTPUT"
+
+  # With a commit's rubies proven, each job succeeds with its steps
+  # skipped, since Cutter releases nothing from a run with a skipped job.
   rubies:
-    needs: source
+    needs: [version, proof, source]
     uses: outfit-rb/build-tools/.github/workflows/rubies.yml@c12f9f09b97709409863f61db30a32f490a92c72 # v0.22.12
     permissions:
       contents: read
@@ -72,6 +130,9 @@ jobs:
       pins: inputs
       patches: patches
       report-failures: true
+      # Cutter's version job names a version only in a run that would
+      # release, which has to build the files it publishes.
+      proven: ${{ needs.version.outputs.version == '' && needs.proof.outputs.proven == 'true' }}
 
   # Cutter's release workflow, which needs every other job: it releases
   # nothing unless each passed. !cancelled() starts it after a job
@@ -86,7 +147,7 @@ jobs:
   # branches, so this job declares it only in a run for a ref that Cutter
   # releases from.
   release:
-    needs: [version, source, rubies]
+    needs: [version, proof, source, rubies]
     if: ${{ !cancelled() }}
     uses: setdef/Cutter/.github/workflows/release.yml@2d8c0b21393b2ef0c90fd01941f195eb7bf44e68 # v0.10.5
     permissions:
