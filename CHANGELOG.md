@@ -15,6 +15,10 @@ builds, or a change to the names or layout, is a breaking one.
 
 ## [Unreleased]
 
+### Changed
+
+- Ruby's master of 2026-12-22, 4.1.0-dev at [db890a219b](https://github.com/ruby/ruby/tree/db890a219b).
+
 ## [0.2.23] - 2026-12-20
 
 ### Changed
