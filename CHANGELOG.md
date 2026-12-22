@@ -15,6 +15,18 @@ builds, or a change to the names or layout, is a breaking one.
 
 ## [Unreleased]
 
+### Changed
+
+- outfit-rb/build-tools 0.22.1, from 0.21.0.
+
+### Removed
+
+- **Breaking:** support for Android 8.0 to 13 (API levels 26 to 33) in the Android ruby. It needs Android 14 (API level 34) or later, the oldest Android that Google still gave security updates to on 2026-12-16, so an app that supports Android 8.0 to 13 can't take it.
+
+### Fixed
+
+- The SBOMs of the iOS and Android rubies relate each compiled file to the library of its own slice or ABI. Before, a file of one slice could depend on the other slice's `OutfittedRuby`, and a file of one ABI on the other ABI's `libruby.so`.
+
 ## [0.2.25] - 2026-12-22
 
 ### Added
