@@ -15,6 +15,10 @@ builds, or a change to the names or layout, is a breaking one.
 
 ## [Unreleased]
 
+### Added
+
+- The opt-in rubies for x86_64 Linux (glibc and musl), macOS, and x64 Windows hold GMP 6.3.0, which their Ruby calls for arithmetic on large Integers, and `Integer::GMP_VERSION` is `"GMP 6.3.0"`. GMP is `LGPL-3.0-or-later OR GPL-2.0-or-later`, so each of these rubies holds it as a shared library that you can replace, with its source and how to replace it in `notices/sources/gmp/`, which the release's `sources.tar.gz` for the ruby holds too.
+
 ### Changed
 
 - Ruby's master of 2026-12-22, 4.1.0-dev at [db890a219b](https://github.com/ruby/ruby/tree/db890a219b).
