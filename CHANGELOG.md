@@ -15,6 +15,10 @@ builds, or a change to the names or layout, is a breaking one.
 
 ## [Unreleased]
 
+### Added
+
+- The opt-in rubies for iOS and Android hold GMP 6.3.0, which their Ruby calls for arithmetic on large Integers, and `Integer::GMP_VERSION` is `"GMP 6.3.0"`. GMP is `LGPL-3.0-or-later OR GPL-2.0-or-later`, so each of these rubies holds it as a shared library that you can replace, with its source and how to replace it in `notices/sources/gmp/`, which the release's `sources.tar.gz` for the ruby holds too. On Android, `OutfittedRuby.aar` holds `libgmp.so` for each ABI beside `libruby.so`. On iOS, each slice holds `lib/libgmp.dylib`, and its `outfit.links` lists it, after Ruby's library, as the framework `OutfittedRubyGMP`. An app that embeds the iOS opt-in ruby without that framework ends as it starts.
+
 ### Changed
 
 - outfit-rb/build-tools 0.22.1, from 0.21.0.
