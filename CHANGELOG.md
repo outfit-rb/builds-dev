@@ -15,6 +15,10 @@ builds, or a change to the names or layout, is a breaking one.
 
 ## [Unreleased]
 
+### Added
+
+- The ARM64 Windows opt-in ruby holds GMP 6.3.0, which its Ruby calls for arithmetic on large Integers, and `Integer::GMP_VERSION` is `"GMP 6.3.0"`. GMP is `LGPL-3.0-or-later OR GPL-2.0-or-later`, so the ruby holds it as `bin/libgmp-10.dll`, which you can replace, with its source and how to replace it in `notices/sources/gmp/`, which the release's `sources.tar.gz` for the ruby holds too.
+
 ### Changed
 
 - Ruby's master of 2026-12-22, 4.1.0-dev at [e290099d83](https://github.com/ruby/ruby/tree/e290099d83).
