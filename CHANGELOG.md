@@ -15,6 +15,12 @@ builds, or a change to the names or layout, is a breaking one.
 
 ## [Unreleased]
 
+### Changed
+
+- **Breaking:** in the Windows rubies, x64 and ARM64, `rb_len_t`, the C type of String and Array lengths and indices, is 64 bits, where it was 32. rake-compiler-dock 1.13.0.rc2 compiles gems for Ruby 4.1 on Windows with 64-bit lengths. Compile again each extension, and each program that embeds Ruby, that you compiled against an earlier Windows ruby of 4.1: Ruby loads them with no error, and they read wrong lengths and indices. Check your C code for a `long *` passed where Ruby's headers take `rb_len_t *`, as in `rb_range_beg_len`. GCC 14 or later and Clang 22 or later, such as the GCC that builds the x64 ruby and the Clang that builds the ARM64 ruby, reject such a call. An earlier compiler only warns, with `-Wincompatible-pointer-types`, and when the extension runs, Ruby writes 8 bytes into your 4-byte `long`.
+- outfit-rb/build-tools 0.23.0, from 0.22.14.
+- outfit-rb/patches 73e1ebf, from fe461e4.
+
 ## [0.3.3] - 2026-12-23
 
 ### Added
