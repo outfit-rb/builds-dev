@@ -50,7 +50,7 @@ permissions: {}
 jobs:
   build-cop:
     name: Build cop
-    uses: setdef/Cutter/.github/workflows/build-cop.yml@ab11889d12074912bafeddcb0cf864a040d59f1c # v0.10.16
+    uses: setdef/Cutter/.github/workflows/build-cop.yml@ceb0bbcc67eabe153fecfc4dfd37b3904cf9ee57 # v0.10.18
     # Pushing reverts and bisect/ branches, running failed jobs again,
     # starting CI and this workflow, and filing an issue for a person
     # (Cutter's "Permissions").

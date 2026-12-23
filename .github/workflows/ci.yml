@@ -50,7 +50,7 @@ permissions: {}
 
 jobs:
   version:
-    uses: setdef/Cutter/.github/workflows/version.yml@ab11889d12074912bafeddcb0cf864a040d59f1c # v0.10.16
+    uses: setdef/Cutter/.github/workflows/version.yml@ceb0bbcc67eabe153fecfc4dfd37b3904cf9ee57 # v0.10.18
     permissions:
       contents: read
 
@@ -149,7 +149,7 @@ jobs:
   release:
     needs: [version, proof, source, rubies]
     if: ${{ !cancelled() }}
-    uses: setdef/Cutter/.github/workflows/release.yml@ab11889d12074912bafeddcb0cf864a040d59f1c # v0.10.16
+    uses: setdef/Cutter/.github/workflows/release.yml@ceb0bbcc67eabe153fecfc4dfd37b3904cf9ee57 # v0.10.18
     permissions:
       contents: write
       actions: write
