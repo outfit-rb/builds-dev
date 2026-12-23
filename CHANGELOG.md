@@ -15,6 +15,8 @@ builds, or a change to the names or layout, is a breaking one.
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-23
+
 ### Changed
 
 - **Breaking:** in the Windows rubies, x64 and ARM64, `rb_len_t`, the C type of String and Array lengths and indices, is 64 bits, where it was 32. rake-compiler-dock 1.13.0.rc2 compiles gems for Ruby 4.1 on Windows with 64-bit lengths. Compile again each extension, and each program that embeds Ruby, that you compiled against an earlier Windows ruby of 4.1: Ruby loads them with no error, and they read wrong lengths and indices. Check your C code for a `long *` passed where Ruby's headers take `rb_len_t *`, as in `rb_range_beg_len`. GCC 14 or later and Clang 22 or later, such as the GCC that builds the x64 ruby and the Clang that builds the ARM64 ruby, reject such a call. An earlier compiler only warns, with `-Wincompatible-pointer-types`, and when the extension runs, Ruby writes 8 bytes into your 4-byte `long`.
@@ -287,7 +289,8 @@ builds, or a change to the names or layout, is a breaking one.
 
 - Each ruby's `notices/NOTICES.txt` holds, as `ruby/LEGAL`, the `LEGAL` of the snapshot of Ruby's master the ruby is built from. It held a copy from another Ruby, which had no entry for `win32/vcpkg-ports/mimalloc` and listed `ext/json/ext/vendor/ryu.h` where the snapshot's `LEGAL` lists `ext/json/vendor/fast_float_parser.h`.
 
-[Unreleased]: https://github.com/outfit-rb/builds-dev/compare/v0.3.3...HEAD
+[Unreleased]: https://github.com/outfit-rb/builds-dev/compare/v0.4.0...HEAD
+[0.4.0]: https://github.com/outfit-rb/builds-dev/releases/tag/v0.4.0
 [0.3.3]: https://github.com/outfit-rb/builds-dev/releases/tag/v0.3.3
 [0.3.2]: https://github.com/outfit-rb/builds-dev/releases/tag/v0.3.2
 [0.3.1]: https://github.com/outfit-rb/builds-dev/releases/tag/v0.3.1
