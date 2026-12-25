@@ -15,6 +15,10 @@ builds, or a change to the names or layout, is a breaking one.
 
 ## [Unreleased]
 
+### Added
+
+- Version 1.0.0: each release has the ruby of each platform that built from one commit of Ruby's master and passed its checks, under the names and layout in [Releases](https://github.com/outfit-rb/.github/blob/trunk/docs/reference/releases.md), and an open issue here says what failed for each platform whose ruby it lacks. From this release on, a platform taken out of what Outfit builds, or a change to the names or layout, raises the major version. A later commit of Ruby's master, whatever it changes in Ruby, or a platform added raises the minor version.
+
 ### Changed
 
 - outfit-rb/build-tools 0.23.4, from 0.23.3.
