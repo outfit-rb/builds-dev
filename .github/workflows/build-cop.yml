@@ -23,10 +23,11 @@
 # more, and the build cop then reverts nothing and leaves the batch to a
 # person.
 #
-# Cutter reverts with git revert, which stops on a conflict when a later
-# commit changed the line beside the one a move wrote in CHANGELOG.md, as
-# a later move does: the build cop leaves such a commit to a person, with
-# an issue.
+# Cutter can revert a move that added a line to CHANGELOG.md with a later
+# move's line beside it. It can't when a later commit changed the move's
+# line, as the next move of the same pin does, or when the move replaced
+# a line and a later commit changed the one beside it: the build cop
+# leaves such a commit to a person, with an issue.
 #
 # It runs when a run of CI on trunk or a release branch ends, and every
 # half hour. GitHub sends no workflow_run when a run that a run's token
@@ -50,7 +51,7 @@ permissions: {}
 jobs:
   build-cop:
     name: Build cop
-    uses: setdef/Cutter/.github/workflows/build-cop.yml@ceb0bbcc67eabe153fecfc4dfd37b3904cf9ee57 # v0.10.18
+    uses: setdef/Cutter/.github/workflows/build-cop.yml@7800a95b8165a196a0bde4c21ae0d5e76c99b605 # v0.10.21
     # Pushing reverts and bisect/ branches, running failed jobs again,
     # starting CI and this workflow, and filing an issue for a person
     # (Cutter's "Permissions").
