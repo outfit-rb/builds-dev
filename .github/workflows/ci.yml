@@ -61,11 +61,11 @@ jobs:
   # again in any later run, so no build depends on a tarball Ruby still
   # serves.
   source:
-    uses: outfit-rb/build-tools/.github/workflows/source.yml@d6e5531667b0280dfc39d8e75cad388f6a40304c # v0.23.4
+    uses: outfit-rb/build-tools/.github/workflows/source.yml@afeecdac02c34868a7bf4236e6caf469f9efc6d7 # v1.0.0
     permissions:
       contents: read
     with:
-      ref: d6e5531667b0280dfc39d8e75cad388f6a40304c # v0.23.4
+      ref: afeecdac02c34868a7bf4236e6caf469f9efc6d7 # v1.0.0
       record: inputs/ruby-master.yml
 
   # Whether an earlier run built and checked the rubies of this commit's
@@ -120,11 +120,11 @@ jobs:
   # skipped, since Cutter releases nothing from a run with a skipped job.
   rubies:
     needs: [version, proof, source]
-    uses: outfit-rb/build-tools/.github/workflows/rubies.yml@d6e5531667b0280dfc39d8e75cad388f6a40304c # v0.23.4
+    uses: outfit-rb/build-tools/.github/workflows/rubies.yml@afeecdac02c34868a7bf4236e6caf469f9efc6d7 # v1.0.0
     permissions:
       contents: read
     with:
-      ref: d6e5531667b0280dfc39d8e75cad388f6a40304c # v0.23.4
+      ref: afeecdac02c34868a7bf4236e6caf469f9efc6d7 # v1.0.0
       source: ${{ needs.source.outputs.artifact }}
       source-sha256: ${{ needs.source.outputs.sha256 }}
       pins: inputs
@@ -177,10 +177,10 @@ jobs:
   issues:
     needs: [rubies, release]
     if: ${{ !cancelled() && (github.ref == 'refs/heads/trunk' || startsWith(github.ref, 'refs/heads/release/') || startsWith(github.ref, 'refs/tags/v')) }}
-    uses: outfit-rb/build-tools/.github/workflows/ruby-issues.yml@d6e5531667b0280dfc39d8e75cad388f6a40304c # v0.23.4
+    uses: outfit-rb/build-tools/.github/workflows/ruby-issues.yml@afeecdac02c34868a7bf4236e6caf469f9efc6d7 # v1.0.0
     permissions:
       contents: read
       issues: write
     with:
-      ref: d6e5531667b0280dfc39d8e75cad388f6a40304c # v0.23.4
+      ref: afeecdac02c34868a7bf4236e6caf469f9efc6d7 # v1.0.0
       released: ${{ needs.release.outputs.published == 'true' && needs.release.outputs.tag || '' }}
