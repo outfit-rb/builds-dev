@@ -22,7 +22,13 @@ builds, or a change to the names or layout, is a breaking one.
 ### Changed
 
 - Ruby's master of 2026-12-25, 4.1.0-dev at [a53c8a65ee](https://github.com/ruby/ruby/tree/a53c8a65ee).
-- outfit-rb/build-tools 1.0.0, from 0.23.3.
+- outfit-rb/build-tools 8bde634, from 0.23.4.
+- `File.lchmod` raises `NotImplementedError` in the default ruby of `arm64_linux`, as in the other glibc Linux rubies.
+
+### Fixed
+
+- `String#crypt` works in the default rubies of `x86_64_linux` and `arm64_linux`, where it raised `NotImplementedError` in 0.4.7. For a traditional DES, extended DES, MD5, bcrypt, SHA-256, or SHA-512 salt, it gives the opt-in rubies' hash. The opt-in rubies still have libxcrypt, which knows more kinds of salt, such as yescrypt's (`$y$`); a default ruby raises `Errno::EINVAL` for those. The hash functions are musl's, compiled into Ruby's library in `lib/`, so the rubies don't need the computer's libcrypt. Ruby 4.1 deprecates the method, and Ruby 4.2 removes it.
+- The opt-in rubies of `macos`, `x86_64_linux`, and `arm64_linux` compile a gem's C extension in a folder whose path has a space. In 0.4.7, `gem install` stopped at the first check of the gem's `extconf.rb` there.
 
 ## [0.4.7] - 2026-12-25
 
