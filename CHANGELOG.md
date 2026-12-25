@@ -22,6 +22,12 @@ builds, or a change to the names or layout, is a breaking one.
 ### Changed
 
 - outfit-rb/build-tools 1.0.0, from 0.23.3.
+
+## [0.4.7] - 2026-12-25
+
+### Changed
+
+- outfit-rb/build-tools 0.23.4, from 0.23.3.
 - outfit-rb/patches f73e332, from e11dae8.
 - manylinux 2026.12.24-1, from 2026.12.19-1.
 
@@ -341,7 +347,8 @@ builds, or a change to the names or layout, is a breaking one.
 
 - Each ruby's `notices/NOTICES.txt` holds, as `ruby/LEGAL`, the `LEGAL` of the snapshot of Ruby's master the ruby is built from. It held a copy from another Ruby, which had no entry for `win32/vcpkg-ports/mimalloc` and listed `ext/json/ext/vendor/ryu.h` where the snapshot's `LEGAL` lists `ext/json/vendor/fast_float_parser.h`.
 
-[Unreleased]: https://github.com/outfit-rb/builds-dev/compare/v0.4.6...HEAD
+[Unreleased]: https://github.com/outfit-rb/builds-dev/compare/v0.4.7...HEAD
+[0.4.7]: https://github.com/outfit-rb/builds-dev/releases/tag/v0.4.7
 [0.4.6]: https://github.com/outfit-rb/builds-dev/releases/tag/v0.4.6
 [0.4.5]: https://github.com/outfit-rb/builds-dev/releases/tag/v0.4.5
 [0.4.4]: https://github.com/outfit-rb/builds-dev/releases/tag/v0.4.4
