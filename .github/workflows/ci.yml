@@ -107,7 +107,7 @@ jobs:
           proven=false
           for commit in $runs "refs/tags/$release"; do
             if git diff --quiet --ignore-submodules=none "$commit" HEAD -- . \
-              ':(exclude,glob)*.md' ':(exclude,glob)LICENSES/**' ':(exclude)REUSE.toml' \
+              ':(exclude,glob)*.md' ':(exclude,glob)LICENSES/**' ':(exclude)REUSE.toml' ':(exclude).config/cutter.yml' \
               ':(exclude).github/workflows/build-cop.yml' ':(exclude).github/workflows/pins.yml' ':(exclude).github/workflows/snapshot.yml' ':(exclude).github/workflows/vulnerabilities.yml'; then
               echo "$commit built and checked these rubies, and passed"
               proven=true
