@@ -21,6 +21,7 @@ builds, or a change to the names or layout, is a breaking one.
 
 ### Changed
 
+- Ruby's master of 2026-12-25, 4.1.0-dev at [a53c8a65ee](https://github.com/ruby/ruby/tree/a53c8a65ee).
 - outfit-rb/build-tools 1.0.0, from 0.23.3.
 
 ## [0.4.7] - 2026-12-25
