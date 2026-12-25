@@ -19,6 +19,7 @@ builds, or a change to the names or layout, is a breaking one.
 
 - outfit-rb/build-tools 0.23.4, from 0.23.3.
 - outfit-rb/patches f73e332, from e11dae8.
+- manylinux 2026.12.24-1, from 2026.12.19-1.
 
 ## [0.4.6] - 2026-12-25
 
