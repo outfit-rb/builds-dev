@@ -15,6 +15,8 @@ builds, or a change to the names or layout, is a breaking one.
 
 ## [Unreleased]
 
+## [1.0.1] - 2026-12-26
+
 ### Fixed
 
 - `notices/NOTICES.txt` in each ruby, and the release's `notices.txt` for it, list the copyright lines in the source of Ruby, of its bundled gems, and of the libraries compiled into the ruby, such as OpenSSL, libffi, and Rust's standard library, each under its license, with the license's words as the source has them. The notices and the SBOM give each component the licenses that its source files give, such as `dtoa` for bigdecimal and `Zlib` for nkf, and give the Windows rubies the runtime code of the compiler that built them. A ruby whose source has a copyright or license notice that Outfit's license map doesn't account for fails its build.
@@ -360,7 +362,8 @@ builds, or a change to the names or layout, is a breaking one.
 
 - Each ruby's `notices/NOTICES.txt` holds, as `ruby/LEGAL`, the `LEGAL` of the snapshot of Ruby's master the ruby is built from. It held a copy from another Ruby, which had no entry for `win32/vcpkg-ports/mimalloc` and listed `ext/json/ext/vendor/ryu.h` where the snapshot's `LEGAL` lists `ext/json/vendor/fast_float_parser.h`.
 
-[Unreleased]: https://github.com/outfit-rb/builds-dev/compare/v1.0.0...HEAD
+[Unreleased]: https://github.com/outfit-rb/builds-dev/compare/v1.0.1...HEAD
+[1.0.1]: https://github.com/outfit-rb/builds-dev/releases/tag/v1.0.1
 [1.0.0]: https://github.com/outfit-rb/builds-dev/releases/tag/v1.0.0
 [0.4.7]: https://github.com/outfit-rb/builds-dev/releases/tag/v0.4.7
 [0.4.6]: https://github.com/outfit-rb/builds-dev/releases/tag/v0.4.6
