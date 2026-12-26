@@ -15,6 +15,10 @@ builds, or a change to the names or layout, is a breaking one.
 
 ## [Unreleased]
 
+### Fixed
+
+- `notices/NOTICES.txt` in each ruby, and the release's `notices.txt` for it, list the copyright lines in the source of Ruby, of its bundled gems, and of the libraries compiled into the ruby, such as OpenSSL, libffi, and Rust's standard library, each under its license, with the license's words as the source has them. The notices and the SBOM give each component the licenses that its source files give, such as `dtoa` for bigdecimal and `Zlib` for nkf, and give the Windows rubies the runtime code of the compiler that built them. A ruby whose source has a copyright or license notice that Outfit's license map doesn't account for fails its build.
+
 ## [1.0.0] - 2026-12-26
 
 ### Added
