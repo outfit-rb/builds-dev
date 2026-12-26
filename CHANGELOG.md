@@ -15,6 +15,8 @@ builds, or a change to the names or layout, is a breaking one.
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-12-26
+
 ### Added
 
 - Version 1.0.0: each release has the ruby of each platform that built from one commit of Ruby's master and passed its checks, under the names and layout in [Releases](https://github.com/outfit-rb/.github/blob/trunk/docs/reference/releases.md), and an open issue here says what failed for each platform whose ruby it lacks. From this release on, a platform taken out of what Outfit builds, or a change to the names or layout, raises the major version. A later commit of Ruby's master, whatever it changes in Ruby, or a platform added raises the minor version.
@@ -354,7 +356,8 @@ builds, or a change to the names or layout, is a breaking one.
 
 - Each ruby's `notices/NOTICES.txt` holds, as `ruby/LEGAL`, the `LEGAL` of the snapshot of Ruby's master the ruby is built from. It held a copy from another Ruby, which had no entry for `win32/vcpkg-ports/mimalloc` and listed `ext/json/ext/vendor/ryu.h` where the snapshot's `LEGAL` lists `ext/json/vendor/fast_float_parser.h`.
 
-[Unreleased]: https://github.com/outfit-rb/builds-dev/compare/v0.4.7...HEAD
+[Unreleased]: https://github.com/outfit-rb/builds-dev/compare/v1.0.0...HEAD
+[1.0.0]: https://github.com/outfit-rb/builds-dev/releases/tag/v1.0.0
 [0.4.7]: https://github.com/outfit-rb/builds-dev/releases/tag/v0.4.7
 [0.4.6]: https://github.com/outfit-rb/builds-dev/releases/tag/v0.4.6
 [0.4.5]: https://github.com/outfit-rb/builds-dev/releases/tag/v0.4.5
