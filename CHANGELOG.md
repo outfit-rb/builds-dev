@@ -15,6 +15,10 @@ builds, or a change to the names or layout, is a breaking one.
 
 ## [Unreleased]
 
+### Fixed
+
+- `notices/NOTICES.txt` in each ruby, and the release's `notices.txt` for it, have these words from the source of the code the ruby holds, to their last sentence: CLISP's explanation of the algorithm behind `rationalize`, which the permission to use that algorithm asks for; the exception for the files that Racc writes; the warranty disclaimer in OpenSSL's assembly code and the links that end its CRYPTOGAMS and Camellia terms; the terms of musl's `crypt_blowfish.c`; and the line that offers files of Rust's `libm` under `MIT OR Apache-2.0`.
+
 ## [1.0.1] - 2026-12-26
 
 ### Fixed
