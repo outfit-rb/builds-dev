@@ -18,6 +18,7 @@ builds, or a change to the names or layout, is a breaking one.
 ### Changed
 
 - outfit-rb/patches e7633ad, from 32ba85a.
+- Rust 1.101.0, from 1.100.1.
 
 ## [1.3.0] - 2026-12-28
 
